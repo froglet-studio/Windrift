@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elephants and people</title>
+<meta name="claude:search" content="An interactive mathematics toy: two learned functions, one shaped like an elephant and one like a person, form a basis for closed curves, so a sine wave is drawn by a chain of spinning elephants and people, the reverse of drawing an elephant with Fourier epicycles. You can retrain the two shapes, loosen or tighten the basis condition, pick other target curves and compare with ordinary Fourier circles. Looks like a scientific plate with red and blue line drawings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a mathematical curiosity shown with a straight face
+   IDEA a plate from a mathematics journal, with a working orrery of elephants on it
+   PICTURE the chain of spinning elephants and people drawing the target curve, live
+   COLOUR white plate, ink, carmine elephants, prussian people; night ink-dark
+   TYPE Literata display + Literata text
+   LAYOUT laptop: orrery left two thirds, controls right; below, the two learned shapes and the proof. Phone: title, orrery, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--muted:light-dark(#5b6170,#9aa1ad);--line:light-dark(#dfe2e7,#2a2f38);--panel:light-dark(#f6f7f9,#161a21);--el:light-dark(#c1121f,#ff5a64);--pe:light-dark(#0b4f8a,#62aee8);--ok:light-dark(#1f7a3a,#5ccf7d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,52px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px;font-weight:600;text-wrap:balance}
+.lede{font-size:17px;max-width:68ch;margin:0;color:var(--ink)}
+.lede em{color:var(--el);font-style:normal}
+.lede b{color:var(--pe);font-weight:600}
+.top{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
+.fig{position:relative;aspect-ratio:1/1;max-height:min(78vh,760px);width:100%;border:1px solid var(--line);background:var(--bg)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:14px;color:var(--muted);margin:8px 0 0}
+.panel{background:var(--panel);border:1px solid var(--line);padding:18px}
+.grp{margin:0 0 18px}
+.grp:last-child{margin:0}
+.lab{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted);margin:0 0 6px}
+.lab output{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+.btn:hover,.seg button:hover{border-color:var(--muted)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pe);outline-offset:2px}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink);margin:0}
+.read{font-size:15px;margin:0;font-variant-numeric:tabular-nums}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:10px 0 0}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border:2px solid currentColor}
+.k-el{color:var(--el)}
+.k-pe{color:var(--pe)}
+.learn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
+.shape{position:relative;aspect-ratio:1/1;border:1px solid var(--line)}
+.shape canvas{position:absolute;inset:0;width:100%;height:100%}
+.shape p{position:absolute;left:10px;top:6px;margin:0;font-size:14px;font-weight:600}
+.meter{position:relative;height:14px;background:var(--bg);border:1px solid var(--line);margin:6px 0 4px}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--ok)}
+.meter b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.spark{width:100%;height:72px;display:block;border:1px solid var(--line);background:var(--bg)}
+.status{font-size:15px;margin:6px 0 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.proof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.proof p,.proof li{max-width:66ch}
+.eq{font-size:17px;padding:10px 14px;border-left:3px solid var(--line);margin:10px 0;overflow-x:auto;white-space:nowrap}
+var{font-style:italic}
+.small{font-size:14px;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.learn{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.learn .ctl{grid-column:1/-1}.proof{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.learn{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.seg button{padding:8px 10px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.fig{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>A sine wave made of elephants and people</h1>
+<p class="lede">Fourier draws an elephant with spinning circles. Here two functions were trained instead, one into an <em>elephant</em> and one into a <b>person</b>, under a loss that keeps them a basis. So any closed curve is a sum of spinning elephants and people, and this sine wave is drawn by them.</p>
+<div class="top">
+  <div>
+    <div class="fig" id="orrFig"><canvas id="orr" aria-label="A chain of spinning elephant and person shapes whose last point draws the target curve"></canvas></div>
+    <div class="key"><span class="k-el">elephant: atoms that turn an odd number of times</span><span class="k-pe">person: an even number</span></div>
+  </div>
+  <div class="panel" id="ctl">
+    <div class="grp"><div class="lab">Curve to draw</div><div class="seg" id="tgt"></div></div>
+    <div class="grp"><div class="lab">Built from</div><div class="seg" id="fam"></div></div>
+    <div class="grp"><div class="lab"><label for="nA">Shapes in the chain</label><output id="nAo"></output></div><input type="range" id="nA" min="1" max="256" value="128"></div>
+    <div class="grp"><div class="lab"><label for="spd">Speed</label><output id="spdo"></output></div><input type="range" id="spd" min="0" max="100" value="35"></div>
+    <div class="grp row"><button class="btn" id="play">Pause</button><button class="btn" id="clr">Start the loop again</button></div>
+    <p class="read" id="rd"></p>
+  </div>
+</div>
+</div></header>
+<hr>
+<section class="band"><div class="wrap">
+<h2>The two learned functions</h2>
+<p class="lede" style="margin-bottom:18px">Each starts as a circle, the Fourier atom, and is pulled toward its outline (grey). The loss also prices one number: how much of each shape lies outside its fundamental loop. Keep it under 1 and the proof below says the shapes still span every closed curve. Push it past 1 and they fit better, but the guarantee is gone.</p>
+<div class="learn">
+  <div class="shape"><canvas id="cE"></canvas><p class="k-el">elephant</p></div>
+  <div class="shape"><canvas id="cP"></canvas><p class="k-pe">person</p></div>
+  <div class="panel ctl">
+    <div class="grp row"><button class="btn" id="train">Train</button><button class="btn" id="reset">Start again from circles</button></div>
+    <div class="grp"><div class="lab"><label for="rho">Basis margin allowed</label><output id="rhoo"></output></div><input type="range" id="rho" min="50" max="160" value="95"></div>
+    <div class="grp"><div class="lab">Certificate: tail over fundamental<output id="qo"></output></div><div class="meter"><i id="qbar"></i><b id="qline"></b></div><p class="status" id="st"></p></div>
+    <div class="grp"><div class="lab">Shape loss (grey) and certificate (ink) while training<output id="stepo"></output></div><svg class="spark" id="spark" preserveAspectRatio="none"></svg></div>
+  </div>
+</div>
+</div></section>
+<hr>
+<section class="band"><div class="wrap proof">
+<div>
+<h2>Why they are still a basis</h2>
+<p>Each learned shape is a closed curve <var>&psi;</var>(<var>t</var>) = &Sigma; <var>a<sub>m</sub></var> e<sup><var>imt</var></sup>, with |<var>m</var>| &le; 24 and no constant term. Its atoms are the same curve traced <var>k</var> times as fast, <var>&psi;</var>(<var>kt</var>), for every nonzero integer <var>k</var>, negative ones running backwards. With <var>&psi;</var> = e<sup><var>it</var></sup> this is exactly the Fourier basis: a circle at every speed.</p>
+<p>Atom <var>k</var> puts its harmonic <var>m</var> at frequency <var>mk</var>. So the map from atom weights <var>b</var> to the curve's Fourier coefficients is</p>
+<p class="eq">T = <var>a</var><sub>1</sub> I + <var>a</var><sub>&minus;1</sub> J + &Sigma;<sub>|<var>m</var>|&ge;2</sub> <var>a<sub>m</sub></var> D<sub><var>m</var></sub></p>
+<p>where D<sub><var>m</var></sub> moves weight from <var>k</var> to <var>mk</var>, an isometry, and J flips <var>k</var> to &minus;<var>k</var>. The first two terms are invertible with inverse norm 1 / min|<var>a</var><sub>1</sub> &plusmn; <var>a</var><sub>&minus;1</sub>|, and the rest has norm at most &Sigma;|<var>a<sub>m</sub></var>|. A Neumann series then gives the certificate:</p>
+<p class="eq">&Sigma;<sub>|<var>m</var>|&ge;2</sub> |<var>a<sub>m</sub></var>| &lt; min |<var>a</var><sub>1</sub> &plusmn; <var>a</var><sub>&minus;1</sub>| &nbsp;&rArr;&nbsp; {<var>&psi;</var>(<var>kt</var>)} is a Riesz basis</p>
+<p>That is, the elephant must stay more loop than trunk. When elephants take the odd speeds and people the even ones, the same argument needs &Sigma;<sub><var>m</var></sub> max(|<var>a<sub>m</sub></var><sup>E</sup>|, |<var>a<sub>m</sub></var><sup>P</sup>|) below both fundamentals. That joint number is the certificate on the meter.</p>
+</div>
+<div>
+<h2>How a curve is split into shapes</h2>
+<p>Because D<sub><var>m</var></sub> only ever moves weight to larger speeds, T is triangular in the order of divisibility, and it inverts by walking up the frequencies. At each <var>n</var> = 1, 2, 3, &hellip;, subtract what the slower atoms already put at <var>n</var> and &minus;<var>n</var> (those whose speed divides <var>n</var>), then solve a 2 &times; 2 system for the weights of atoms <var>n</var> and &minus;<var>n</var>. It is a M&ouml;bius inversion with elephants in it, and it is exact on every frequency it reaches; the chain above solves for the 512 atoms up to speed 256 and draws the largest.</p>
+<p>The loss that shaped them has three parts: a pull toward the outline traced at constant speed, a nearest-point (chamfer) term that lets the curve reparameterise itself to save harmonics, and the certificate as a hinge, &lambda; max(0, <var>q</var> &minus; margin)&sup2;, trained by Adam on the 98 complex coefficients.</p>
+<p>The question of when the dilates of one function span is old and deep (Beurling and Wintner in the 1940s, Hedenmalm, Lindqvist and Seip in 1997, and the Nyman&ndash;Beurling route to the Riemann hypothesis runs through it). The certificate here is the simplest sufficient condition, which is what makes it cheap enough to sit inside a loss.</p>
+<p class="small">The elephant and person outlines were drawn by hand for this page. Errors in the readout are relative to the curve's spread about its centre.</p>
+</div>
+</div></section>
+<script>
+/*CORE*/
+/*PRE*/
+{
+const TAU = EP.TAU, M = EP.M, S = 1024, NB = 256; // curve tables of 1024 samples; transform band: atoms up to speed 256 (512 atoms)
+const $ = (id) => document.getElementById(id);
+
+/* ---------- targets: closed curves sampled at TN points */
+const TN = 1024;
+function polyCurve(poly) { const p = EP.resample(poly, TN); return [p.map((q) => q[0] * 0.95), p.map((q) => q[1] * 0.95)]; }
+const TARGETS = {
+  sine: { name: 'Sine wave', f: () => { const x = [], y = []; for (let j = 0; j < TN; j++) { const u = -Math.cos(TAU * j / TN); x.push(0.9 * u); y.push(0.42 * Math.sin(TAU * u)); } return [x, y]; } },
+  circle: { name: 'Circle', f: () => { const x = [], y = []; for (let j = 0; j < TN; j++) { x.push(0.8 * Math.cos(TAU * j / TN)); y.push(0.8 * Math.sin(TAU * j / TN)); } return [x, y]; } },
+  square: { name: 'Square', f: () => polyCurve([[0.75, 0.75], [-0.75, 0.75], [-0.75, -0.75], [0.75, -0.75]]) },
+  star: { name: 'Star', f: () => { const p = []; for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 0.4 : 1; p.push([r * Math.cos(a), r * Math.sin(a)]); } return polyCurve(p); } },
+  heart: { name: 'Heart', f: () => { const x = [], y = []; for (let j = 0; j < TN; j++) { const t = TAU * j / TN; x.push(0.052 * 16 * Math.sin(t) ** 3); y.push(0.052 * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) + 0.1); } return [x, y]; } },
+  elephant: { name: 'The elephant', f: () => polyCurve(EP.ELEPHANT) },
+};
+const FAMS = { ep: 'Elephants and people', e: 'Only elephants', p: 'Only people', f: 'Circles (Fourier)' };
+const tcache = {};
+function target(k) { if (!tcache[k]) { const [x, y] = TARGETS[k].f(); tcache[k] = { x, y, c: EP.dft(x, y, NB) }; } return tcache[k]; }
+
+/* ---------- state */
+const load = (a) => ({ re: Float64Array.from(a.re), im: Float64Array.from(a.im) });
+let A = [load(EP.PRE.E), load(EP.PRE.P)];
+const CIRC = EP.circle(1);
+const st = { tgt: 'sine', fam: 'ep', n: 128, speed: 0.35, playing: true, tau: 0, training: false, steps: 0, start: 0, stopAt: 0, rho: EP.PRE.rho, hist: [] };
+function runFor(n, fresh) { st.start = st.steps; st.stopAt = st.steps + n; st.fresh = !!fresh; st.training = true; }
+const outlines = [EP.resample(EP.ELEPHANT, 300), EP.resample(EP.PERSON, 300)];
+let trainer = EP.makeTrainer(outlines);
+let tables = null, atoms = [], c0 = [0, 0], errNow = 0, recon = [];
+const RN = S; // the chain's own curve at the table's samples, drawn up to the current time
+/* a shape sampled at S points: atom k at sample j is entry kj mod S, exactly */
+function table(a) {
+  const x = new Float64Array(S), y = new Float64Array(S);
+  for (let m = -M; m <= M; m++) {
+    const ar = a.re[m + M], ai = a.im[m + M];
+    if (!ar && !ai) continue;
+    for (let j = 0; j < S; j++) { const t = m * TAU * j / S, c = Math.cos(t), s = Math.sin(t); x[j] += ar * c - ai * s; y[j] += ar * s + ai * c; }
+  }
+  return { x, y };
+}
+
+function shapeIx(k) { return st.fam === 'ep' ? (Math.abs(k) % 2 ? 0 : 1) : st.fam === 'e' ? 0 : st.fam === 'p' ? 1 : 2; }
+function coefs(ix) { return ix === 2 ? CIRC : A[ix]; }
+function norm(a) { let s = 0; for (let m = -M; m <= M; m++) s += a.re[m + M] ** 2 + a.im[m + M] ** 2; return Math.sqrt(s); }
+
+function rebuild() {
+  tables = [table(A[0]), table(A[1]), table(CIRC)];
+  const T = target(st.tgt), b = EP.transform(T.c, NB, (k) => coefs(shapeIx(k)));
+  const nr = [norm(A[0]), norm(A[1]), 1];
+  atoms = [];
+  for (let k = -NB; k <= NB; k++) {
+    if (!k) continue;
+    const s = shapeIx(k), br = b.re[k + NB], bi = b.im[k + NB];
+    atoms.push({ k, s, br, bi, w: Math.hypot(br, bi) * nr[s] });
+  }
+  atoms.sort((p, q) => q.w - p.w);
+  c0 = [T.c.re[NB], T.c.im[NB]];
+  traceCurve();
+}
+function traceCurve() {
+  recon = [];
+  const n = Math.min(st.n, atoms.length);
+  for (let j = 0; j <= RN; j++) {
+    let X = c0[0], Y = c0[1];
+    for (let i = 0; i < n; i++) {
+      const at = atoms[i], tb = tables[at.s], ix = (((at.k * j) % S) + S) % S, px = tb.x[ix], py = tb.y[ix];
+      X += at.br * px - at.bi * py; Y += at.br * py + at.bi * px;
+    }
+    recon.push([X, Y]);
+  }
+  errNow = error();
+}
+/* relative error of the top-n chain against the target, over the whole loop */
+function error() {
+  const T = target(st.tgt);
+  let e = 0, d = 0, mx = 0, my = 0;
+  for (let j = 0; j < S; j++) { mx += T.x[j]; my += T.y[j]; }
+  mx /= S; my /= S;
+  for (let j = 0; j < S; j++) { e += (recon[j][0] - T.x[j]) ** 2 + (recon[j][1] - T.y[j]) ** 2; d += (T.x[j] - mx) ** 2 + (T.y[j] - my) ** 2; }
+  return Math.sqrt(e / d);
+}
+/* exact point of atom at time tau: b psi(k tau) */
+function atomPoint(at, tau) {
+  const a = coefs(at.s), th0 = at.k * tau;
+  let X = 0, Y = 0;
+  for (let m = -M; m <= M; m++) {
+    const ar = a.re[m + M], ai = a.im[m + M];
+    if (!ar && !ai) continue;
+    const c = Math.cos(m * th0), s = Math.sin(m * th0);
+    X += ar * c - ai * s; Y += ar * s + ai * c;
+  }
+  return [at.br * X - at.bi * Y, at.br * Y + at.bi * X];
+}
+
+/* ---------- colours resolved from the theme */
+const probe = document.createElement('span');
+probe.style.display = 'none';
+document.body.appendChild(probe);
+function col(v) { probe.style.color = 'var(' + v + ')'; return getComputedStyle(probe).color; }
+let C = {};
+function colours() { C = { ink: col('--ink'), muted: col('--muted'), line: col('--line'), el: col('--el'), pe: col('--pe'), bg: col('--bg'), ok: col('--ok') }; }
+
+/* ---------- canvases */
+function fit(cv) {
+  const r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  return { ctx: cv.getContext('2d'), W: w, H: h, dpr };
+}
+const shapeCol = (s) => (s === 0 ? C.el : s === 1 ? C.pe : C.muted);
+function drawOrrery() {
+  const { ctx, W, H, dpr } = fit($('orr'));
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+  const sc = Math.min(W, H) / 2 / 1.22, ox = W / 2, oy = H / 2;
+  const P = (x, y) => [ox + x * sc, oy - y * sc];
+  const T = target(st.tgt);
+  ctx.lineWidth = 1.2 * dpr; ctx.strokeStyle = C.line; ctx.beginPath();
+  for (let j = 0; j <= TN; j += 4) { const [x, y] = P(T.x[j % TN], T.y[j % TN]); j ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+  ctx.stroke();
+  let cx = c0[0], cy = c0[1];
+  const n = Math.min(st.n, atoms.length);
+  for (let i = 0; i < n; i++) {
+    const at = atoms[i], tb = tables[at.s], [dx, dy] = atomPoint(at, st.tau), px = Math.hypot(at.br, at.bi) * sc;
+    if (px > 2.5) {
+      ctx.beginPath();
+      for (let j = 0; j <= S; j += 8) {
+        const q = j % S, X = at.br * tb.x[q] - at.bi * tb.y[q], Y = at.br * tb.y[q] + at.bi * tb.x[q], [x, y] = P(cx + X, cy + Y);
+        j ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      ctx.closePath();
+      ctx.globalAlpha = i < 6 ? 0.07 : 0.04; ctx.fillStyle = shapeCol(at.s); ctx.fill();
+      ctx.globalAlpha = Math.max(0.25, 0.85 - i * 0.02); ctx.strokeStyle = shapeCol(at.s); ctx.lineWidth = (i < 4 ? 1.6 : 1.1) * dpr; ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    const [ax, ay] = P(cx, cy), [bx, by] = P(cx + dx, cy + dy);
+    ctx.strokeStyle = C.muted; ctx.globalAlpha = 0.5; ctx.lineWidth = 1 * dpr; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); ctx.globalAlpha = 1;
+    cx += dx; cy += dy;
+  }
+  const upto = Math.floor((st.tau / TAU) * RN);
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 2.2 * dpr; ctx.lineJoin = 'round'; ctx.beginPath();
+  for (let j = 0; j <= upto; j++) { const [x, y] = P(recon[j][0], recon[j][1]); j ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+  const [ex, ey] = P(cx, cy); ctx.lineTo(ex, ey);
+  ctx.stroke();
+  const [px, py] = P(cx, cy);
+  ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(px, py, 4 * dpr, 0, TAU); ctx.fill();
+}
+function drawShape(id, ix) {
+  const { ctx, W, H, dpr } = fit($(id));
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+  const sc = Math.min(W, H) / 2 / 1.12, ox = W / 2, oy = H / 2 + 6 * dpr, P = (x, y) => [ox + x * sc, oy - y * sc];
+  const o = outlines[ix];
+  ctx.strokeStyle = C.line; ctx.lineWidth = 3 * dpr; ctx.beginPath();
+  o.forEach((p, j) => { const [x, y] = P(p[0], p[1]); j ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.closePath(); ctx.stroke();
+  const tb = tables[ix];
+  ctx.beginPath();
+  for (let j = 0; j <= S; j++) { const [x, y] = P(tb.x[j % S], tb.y[j % S]); j ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+  ctx.globalAlpha = 0.08; ctx.fillStyle = shapeCol(ix); ctx.fill(); ctx.globalAlpha = 1;
+  ctx.strokeStyle = shapeCol(ix); ctx.lineWidth = 2 * dpr; ctx.stroke();
+  // the fundamental loop it must stay close to, dashed
+  const a = A[ix], r1 = Math.hypot(a.re[M + 1], a.im[M + 1]);
+  ctx.setLineDash([4 * dpr, 4 * dpr]); ctx.strokeStyle = C.muted; ctx.lineWidth = 1 * dpr;
+  ctx.beginPath(); ctx.arc(ox, oy, r1 * sc, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+}
+
+/* ---------- readouts */
+function certNow() {
+  if (st.fam === 'f') return 0;
+  if (st.fam === 'ep') return EP.jointRatio(A[0], A[1]);
+  const c = EP.cert(A[st.fam === 'e' ? 0 : 1]); return c.T / c.D;
+}
+function readout() {
+  $('nAo').textContent = st.n + ' of ' + atoms.length;
+  $('spdo').textContent = st.speed === 0 ? 'stopped' : (st.speed * 2.5).toFixed(1) + 'x';
+  const big = atoms[0], kind = ['an elephant', 'a person', 'a circle'][big.s];
+  $('rd').textContent = 'The chain is ' + (errNow * 100).toFixed(1) + '% off the curve. Its largest arm is ' + kind + ' turning ' +
+    Math.abs(big.k) + (Math.abs(big.k) === 1 ? ' time' : ' times') + (big.k > 0 ? ' anticlockwise' : ' clockwise') + ' per loop.';
+  const q = certNow(), ok = q < 1;
+  $('qo').textContent = st.fam === 'f' ? 'circles: 0' : q.toFixed(3);
+  $('qbar').style.width = Math.min(100, (q / 1.6) * 100) + '%';
+  $('qbar').style.background = ok ? 'var(--ok)' : 'var(--el)';
+  $('qline').style.left = (100 / 1.6) + '%';
+  $('st').textContent = st.fam === 'f' ? 'Circles are orthogonal: nothing to certify.'
+    : ok ? 'Certified: these shapes are a Riesz basis, so every closed curve has exactly one expansion in them.'
+    : 'Not certified: the proof no longer applies. The shapes fit better, and the expansion may stop converging.';
+  $('rhoo').textContent = st.rho.toFixed(2) + (st.rho < 1 ? ' (proof holds)' : ' (no proof)');
+  $('stepo').textContent = st.steps ? st.steps + ' steps' : 'trained';
+  $('train').textContent = st.training ? 'Pause training' : 'Train';
+  $('play').textContent = st.playing ? 'Pause' : 'Play';
+}
+function spark() {
+  const s = $('spark'), W = s.clientWidth, H = s.clientHeight, h = st.hist;
+  if (h.length < 2) { s.innerHTML = '<text x="10" y="' + (H / 2 + 5) + '" font-size="13" fill="' + C.muted + '">Press Train or Start again to watch them learn</text>'; return; }
+  const mxL = Math.max(...h.map((v) => v[0])), x = (i) => (i / (h.length - 1)) * W;
+  const yL = (v) => H - 4 - (v / mxL) * (H - 8), yQ = (v) => H - 4 - (Math.min(v, 1.6) / 1.6) * (H - 8);
+  const pl = (f) => h.map((v, i) => x(i).toFixed(1) + ',' + f(v).toFixed(1)).join(' ');
+  s.innerHTML = '<line x1="0" x2="' + W + '" y1="' + yQ(1) + '" y2="' + yQ(1) + '" stroke="' + C.line + '" stroke-dasharray="4 4"/>' +
+    '<polyline fill="none" stroke="' + C.muted + '" stroke-width="1.5" points="' + pl((v) => yL(v[0])) + '"/>' +
+    '<polyline fill="none" stroke="' + C.ink + '" stroke-width="1.5" points="' + pl((v) => yQ(v[1])) + '"/>';
+}
+
+/* ---------- controls */
+function seg(id, items, get, set) {
+  const el = $(id);
+  el.innerHTML = Object.entries(items).map(([k, v]) => '<button type="button" data-k="' + k + '">' + (v.name || v) + '</button>').join('');
+  const sync = () => el.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === get()));
+  el.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; set(b.dataset.k); sync(); });
+  sync();
+}
+seg('tgt', TARGETS, () => st.tgt, (k) => { st.tgt = k; rebuild(); readout(); });
+seg('fam', FAMS, () => st.fam, (k) => { st.fam = k; rebuild(); readout(); });
+$('nA').addEventListener('input', (e) => { st.n = +e.target.value; traceCurve(); readout(); });
+$('spd').addEventListener('input', (e) => { st.speed = +e.target.value / 100; readout(); });
+$('play').addEventListener('click', () => { st.playing = !st.playing; readout(); });
+$('clr').addEventListener('click', () => { st.tau = 0; });
+$('train').addEventListener('click', () => { if (st.training) st.training = false; else runFor(1500); readout(); });
+$('reset').addEventListener('click', () => {
+  A = [EP.circle(0.6), EP.circle(0.6)]; trainer = EP.makeTrainer(outlines); st.steps = 0; st.hist = []; runFor(3200, true); rebuild(); readout();
+});
+$('rho').addEventListener('input', (e) => { st.rho = +e.target.value / 100; if (!st.training) runFor(1500); else st.stopAt = Math.max(st.stopAt, st.steps + 1200); readout(); });
+
+/* ---------- loop */
+let last = performance.now(), frame = 0;
+function tick(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  if (st.training) {
+    let r;
+    for (let i = 0; i < 6; i++) {
+      const age = st.steps - st.start, lr = st.fresh ? (age < 1500 ? 0.01 : age < 2600 ? 0.003 : 0.001) : (age < 700 ? 0.004 : 0.001);
+      r = trainer(A, { rho: st.rho, lam: 20, beta: 1e-6, lr, wc: 1, wch: 1 }); st.steps++;
+    }
+    st.hist.push([r.shapeE + r.shapeP, r.q]);
+    if (st.hist.length > 500) st.hist.splice(0, st.hist.length - 500);
+    if (st.steps >= st.stopAt) { st.training = false; readout(); }
+    rebuild();
+    if (frame % 3 === 0) { spark(); readout(); }
+  }
+  if (st.playing && st.speed > 0) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    st.tau += dt * TAU * (reduce ? 0.02 : st.speed * 0.25);
+    if (st.tau > TAU) { st.tau -= TAU; }
+  }
+  drawOrrery();
+  if (st.training || frame % 20 === 0) { drawShape('cE', 0); drawShape('cP', 1); }
+  frame++;
+  requestAnimationFrame(tick);
+}
+colours();
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { colours(); spark(); });
+new MutationObserver(() => { colours(); spark(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+rebuild(); readout(); spark();
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

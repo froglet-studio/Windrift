@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12">
+<rect width="640" height="360" fill="#ffffff"/>
+<text x="60" y="18" font-size="14" font-weight="600" fill="#1f2328">Held-out error against coefficients kept (3D targets)</text>
+<line x1="60" x2="620" y1="267.6" y2="267.6" stroke="#d1d9e0" stroke-width="1"/>
+<text x="54" y="271.6" text-anchor="end" fill="#59636e">0.02</text>
+<line x1="60" x2="620" y1="196.1" y2="196.1" stroke="#d1d9e0" stroke-width="1"/>
+<text x="54" y="200.1" text-anchor="end" fill="#59636e">0.05</text>
+<line x1="60" x2="620" y1="142.1" y2="142.1" stroke="#d1d9e0" stroke-width="1"/>
+<text x="54" y="146.1" text-anchor="end" fill="#59636e">0.1</text>
+<line x1="60" x2="620" y1="88.0" y2="88.0" stroke="#d1d9e0" stroke-width="1"/>
+<text x="54" y="92.0" text-anchor="end" fill="#59636e">0.2</text>
+<text x="85.8" y="326" text-anchor="middle" fill="#59636e">20</text>
+<text x="191.5" y="326" text-anchor="middle" fill="#59636e">50</text>
+<text x="271.5" y="326" text-anchor="middle" fill="#59636e">100</text>
+<text x="351.5" y="326" text-anchor="middle" fill="#59636e">200</text>
+<text x="457.3" y="326" text-anchor="middle" fill="#59636e">500</text>
+<text x="537.3" y="326" text-anchor="middle" fill="#59636e">1k</text>
+<text x="617.3" y="326" text-anchor="middle" fill="#59636e">2k</text>
+<line x1="60" x2="620" y1="310" y2="310" stroke="#59636e" stroke-width="1"/>
+<text x="340.0" y="350" text-anchor="middle" fill="#59636e">coefficients kept (K)</text>
+<text x="14" y="177.0" text-anchor="middle" fill="#59636e" transform="rotate(-90 14 177.0)">relative error</text>
+<circle cx="60.0" cy="58.2" r="4" fill="#2f6fdb" stroke="#fff" stroke-width="1"/>
+<circle cx="140.0" cy="84.3" r="4" fill="#2f6fdb" stroke="#fff" stroke-width="1"/>
+<circle cx="220.0" cy="124.5" r="4" fill="#2f6fdb" stroke="#fff" stroke-width="1"/>
+<circle cx="300.0" cy="159.3" r="4" fill="#2f6fdb" stroke="#fff" stroke-width="1"/>
+<circle cx="380.0" cy="195.3" r="4" fill="#2f6fdb" stroke="#fff" stroke-width="1"/>
+<circle cx="460.0" cy="227.9" r="4" fill="#2f6fdb" stroke="#fff" stroke-width="1"/>
+<circle cx="540.0" cy="257.6" r="4" fill="#2f6fdb" stroke="#fff" stroke-width="1"/>
+<circle cx="620.0" cy="285.4" r="4" fill="#2f6fdb" stroke="#fff" stroke-width="1"/>
+<polyline points="60.0,58.2 140.0,84.3 220.0,124.5 300.0,159.3 380.0,195.3 460.0,227.9 540.0,257.6 620.0,285.4" fill="none" stroke="#2f6fdb" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="60.0" cy="89.3" r="4" fill="#7a8ca5" stroke="#fff" stroke-width="1"/>
+<circle cx="140.0" cy="111.9" r="4" fill="#7a8ca5" stroke="#fff" stroke-width="1"/>
+<circle cx="220.0" cy="139.1" r="4" fill="#7a8ca5" stroke="#fff" stroke-width="1"/>
+<circle cx="300.0" cy="167.7" r="4" fill="#7a8ca5" stroke="#fff" stroke-width="1"/>
+<circle cx="380.0" cy="197.1" r="4" fill="#7a8ca5" stroke="#fff" stroke-width="1"/>
+<circle cx="460.0" cy="227.0" r="4" fill="#7a8ca5" stroke="#fff" stroke-width="1"/>
+<circle cx="540.0" cy="258.0" r="4" fill="#7a8ca5" stroke="#fff" stroke-width="1"/>
+<circle cx="620.0" cy="287.6" r="4" fill="#7a8ca5" stroke="#fff" stroke-width="1"/>
+<polyline points="60.0,89.3 140.0,111.9 220.0,139.1 300.0,167.7 380.0,197.1 460.0,227.0 540.0,258.0 620.0,287.6" fill="none" stroke="#7a8ca5" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="60.0" cy="91.9" r="4" fill="#d9480f" stroke="#fff" stroke-width="1"/>
+<circle cx="140.0" cy="115.7" r="4" fill="#d9480f" stroke="#fff" stroke-width="1"/>
+<circle cx="220.0" cy="139.7" r="4" fill="#d9480f" stroke="#fff" stroke-width="1"/>
+<circle cx="300.0" cy="167.9" r="4" fill="#d9480f" stroke="#fff" stroke-width="1"/>
+<circle cx="380.0" cy="196.7" r="4" fill="#d9480f" stroke="#fff" stroke-width="1"/>
+<circle cx="460.0" cy="226.3" r="4" fill="#d9480f" stroke="#fff" stroke-width="1"/>
+<circle cx="540.0" cy="256.9" r="4" fill="#d9480f" stroke="#fff" stroke-width="1"/>
+<circle cx="620.0" cy="286.7" r="4" fill="#d9480f" stroke="#fff" stroke-width="1"/>
+<polyline points="60.0,91.9 140.0,115.7 220.0,139.7 300.0,167.9 380.0,196.7 460.0,226.3 540.0,256.9 620.0,286.7" fill="none" stroke="#d9480f" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="60.0" cy="91.1" r="4" fill="#2b8a3e" stroke="#fff" stroke-width="1"/>
+<circle cx="140.0" cy="115.1" r="4" fill="#2b8a3e" stroke="#fff" stroke-width="1"/>
+<circle cx="220.0" cy="139.9" r="4" fill="#2b8a3e" stroke="#fff" stroke-width="1"/>
+<circle cx="300.0" cy="167.2" r="4" fill="#2b8a3e" stroke="#fff" stroke-width="1"/>
+<circle cx="380.0" cy="196.2" r="4" fill="#2b8a3e" stroke="#fff" stroke-width="1"/>
+<circle cx="460.0" cy="226.2" r="4" fill="#2b8a3e" stroke="#fff" stroke-width="1"/>
+<circle cx="540.0" cy="256.9" r="4" fill="#2b8a3e" stroke="#fff" stroke-width="1"/>
+<circle cx="620.0" cy="286.6" r="4" fill="#2b8a3e" stroke="#fff" stroke-width="1"/>
+<polyline points="60.0,91.1 140.0,115.1 220.0,139.9 300.0,167.2 380.0,196.2 460.0,226.2 540.0,256.9 620.0,286.6" fill="none" stroke="#2b8a3e" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="60.0" cy="91.4" r="4" fill="#9c36b5" stroke="#fff" stroke-width="1"/>
+<circle cx="140.0" cy="114.7" r="4" fill="#9c36b5" stroke="#fff" stroke-width="1"/>
+<circle cx="220.0" cy="139.2" r="4" fill="#9c36b5" stroke="#fff" stroke-width="1"/>
+<circle cx="300.0" cy="166.3" r="4" fill="#9c36b5" stroke="#fff" stroke-width="1"/>
+<circle cx="380.0" cy="194.8" r="4" fill="#9c36b5" stroke="#fff" stroke-width="1"/>
+<circle cx="460.0" cy="224.6" r="4" fill="#9c36b5" stroke="#fff" stroke-width="1"/>
+<circle cx="540.0" cy="255.9" r="4" fill="#9c36b5" stroke="#fff" stroke-width="1"/>
+<circle cx="620.0" cy="285.9" r="4" fill="#9c36b5" stroke="#fff" stroke-width="1"/>
+<polyline points="60.0,91.4 140.0,114.7 220.0,139.2 300.0,166.3 380.0,194.8 460.0,224.6 540.0,255.9 620.0,285.9" fill="none" stroke="#9c36b5" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="60.0" cy="83.9" r="4" fill="#c2255c" stroke="#fff" stroke-width="1"/>
+<circle cx="140.0" cy="104.3" r="4" fill="#c2255c" stroke="#fff" stroke-width="1"/>
+<circle cx="220.0" cy="128.9" r="4" fill="#c2255c" stroke="#fff" stroke-width="1"/>
+<circle cx="300.0" cy="162.8" r="4" fill="#c2255c" stroke="#fff" stroke-width="1"/>
+<circle cx="380.0" cy="193.2" r="4" fill="#c2255c" stroke="#fff" stroke-width="1"/>
+<circle cx="460.0" cy="225.6" r="4" fill="#c2255c" stroke="#fff" stroke-width="1"/>
+<circle cx="540.0" cy="256.2" r="4" fill="#c2255c" stroke="#fff" stroke-width="1"/>
+<circle cx="620.0" cy="292.6" r="4" fill="#c2255c" stroke="#fff" stroke-width="1"/>
+<polyline points="60.0,83.9 140.0,104.3 220.0,128.9 300.0,162.8 380.0,193.2 460.0,225.6 540.0,256.2 620.0,292.6" fill="none" stroke="#c2255c" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="60.0" cy="77.6" r="4" fill="#b0b7c3" stroke="#fff" stroke-width="1"/>
+<circle cx="140.0" cy="96.0" r="4" fill="#b0b7c3" stroke="#fff" stroke-width="1"/>
+<circle cx="220.0" cy="116.8" r="4" fill="#b0b7c3" stroke="#fff" stroke-width="1"/>
+<circle cx="300.0" cy="136.2" r="4" fill="#b0b7c3" stroke="#fff" stroke-width="1"/>
+<circle cx="380.0" cy="157.9" r="4" fill="#b0b7c3" stroke="#fff" stroke-width="1"/>
+<circle cx="460.0" cy="182.3" r="4" fill="#b0b7c3" stroke="#fff" stroke-width="1"/>
+<circle cx="540.0" cy="213.8" r="4" fill="#b0b7c3" stroke="#fff" stroke-width="1"/>
+<circle cx="620.0" cy="254.8" r="4" fill="#b0b7c3" stroke="#fff" stroke-width="1"/>
+<polyline points="60.0,77.6 140.0,96.0 220.0,116.8 300.0,136.2 380.0,157.9 460.0,182.3 540.0,213.8 620.0,254.8" fill="none" stroke="#b0b7c3" stroke-width="2" stroke-linejoin="round"/>
+<rect x="60" y="28" width="10" height="10" rx="2" fill="#2f6fdb"/>
+<text x="74" y="37" fill="#1f2328">fourier</text>
+<rect x="131" y="28" width="10" height="10" rx="2" fill="#7a8ca5"/>
+<text x="145" y="37" fill="#1f2328">dct</text>
+<rect x="174" y="28" width="10" height="10" rx="2" fill="#d9480f"/>
+<text x="188" y="37" fill="#1f2328">fidelity</text>
+<rect x="252" y="28" width="10" height="10" rx="2" fill="#2b8a3e"/>
+<text x="266" y="37" fill="#1f2328">smooth</text>
+<rect x="316" y="28" width="10" height="10" rx="2" fill="#9c36b5"/>
+<text x="330" y="37" fill="#1f2328">local</text>
+<rect x="373" y="28" width="10" height="10" rx="2" fill="#c2255c"/>
+<text x="387" y="37" fill="#1f2328">compact</text>
+<rect x="444" y="28" width="10" height="10" rx="2" fill="#b0b7c3"/>
+<text x="458" y="37" fill="#1f2328">haar</text>
+</svg>

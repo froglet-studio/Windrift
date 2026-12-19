@@ -1,0 +1,946 @@
+{
+ "seed": 3582056833,
+ "rngs": {
+  "dice": 803169587,
+  "foes": 2392736533,
+  "hybrid": -281487441
+ },
+ "uids": 5,
+ "archetype": "swarm",
+ "tier": 1,
+ "board": {
+  "nodes": {
+   "1": {
+    "id": 1,
+    "x": 0,
+    "y": 0.6,
+    "zones": [
+     "A"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "A1"
+   },
+   "2": {
+    "id": 2,
+    "x": 1.2,
+    "y": 0,
+    "zones": [
+     "B"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "B1"
+   },
+   "3": {
+    "id": 3,
+    "x": 2.5,
+    "y": -0.1,
+    "zones": [
+     "B"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "C1"
+   },
+   "4": {
+    "id": 4,
+    "x": 3.8,
+    "y": 0,
+    "zones": [
+     "B"
+    ],
+    "height": false,
+    "spawn": true,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "D1"
+   },
+   "5": {
+    "id": 5,
+    "x": 5,
+    "y": 0.6,
+    "zones": [
+     "E"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "E1"
+   },
+   "6": {
+    "id": 6,
+    "x": -0.5,
+    "y": 1.5,
+    "zones": [
+     "A"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "A2"
+   },
+   "7": {
+    "id": 7,
+    "x": 1.4,
+    "y": 1.5,
+    "zones": [
+     "D"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "B2"
+   },
+   "8": {
+    "id": 8,
+    "x": 2.5,
+    "y": 1.5,
+    "zones": [
+     "D"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": {
+     "kind": "beacon"
+    },
+    "start": false,
+    "label": "C2"
+   },
+   "9": {
+    "id": 9,
+    "x": 3.6,
+    "y": 1.5,
+    "zones": [
+     "D"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "D2"
+   },
+   "10": {
+    "id": 10,
+    "x": 5.5,
+    "y": 1.5,
+    "zones": [
+     "E"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "E2"
+   },
+   "11": {
+    "id": 11,
+    "x": 0,
+    "y": 2.4,
+    "zones": [
+     "A"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "A3"
+   },
+   "12": {
+    "id": 12,
+    "x": 1.2,
+    "y": 3,
+    "zones": [
+     "C"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "B3"
+   },
+   "13": {
+    "id": 13,
+    "x": 2.5,
+    "y": 3.1,
+    "zones": [
+     "C"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "C3"
+   },
+   "14": {
+    "id": 14,
+    "x": 3.8,
+    "y": 3,
+    "zones": [
+     "C"
+    ],
+    "height": false,
+    "spawn": true,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "D3"
+   },
+   "15": {
+    "id": 15,
+    "x": 5,
+    "y": 2.4,
+    "zones": [
+     "E"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "E3"
+   },
+   "16": {
+    "id": 16,
+    "x": 5.95,
+    "y": 0.65,
+    "zones": [
+     "E"
+    ],
+    "height": true,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "X1"
+   }
+  },
+  "edges": [
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    10
+   ],
+   [
+    10,
+    15
+   ],
+   [
+    15,
+    14
+   ],
+   [
+    14,
+    13
+   ],
+   [
+    13,
+    12
+   ],
+   [
+    12,
+    11
+   ],
+   [
+    11,
+    6
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "climb": [
+   [
+    5,
+    16
+   ],
+   [
+    10,
+    16
+   ]
+  ],
+  "at": {
+   "0,0": 1,
+   "1,0": 2,
+   "2,0": 3,
+   "3,0": 4,
+   "4,0": 5,
+   "0,1": 6,
+   "1,1": 7,
+   "2,1": 8,
+   "3,1": 9,
+   "4,1": 10,
+   "0,2": 11,
+   "1,2": 12,
+   "2,2": 13,
+   "3,2": 14,
+   "4,2": 15
+  },
+  "cols": 4,
+  "rows": 3,
+  "nextId": 17,
+  "page": "lagoon",
+  "walkAdj": {
+   "1": [
+    2,
+    6
+   ],
+   "2": [
+    1,
+    3
+   ],
+   "3": [
+    2,
+    4
+   ],
+   "4": [
+    3,
+    5
+   ],
+   "5": [
+    4,
+    10
+   ],
+   "6": [
+    11,
+    1,
+    7
+   ],
+   "7": [
+    6,
+    8
+   ],
+   "8": [
+    7,
+    9
+   ],
+   "9": [
+    8,
+    10
+   ],
+   "10": [
+    5,
+    15,
+    9
+   ],
+   "11": [
+    12,
+    6
+   ],
+   "12": [
+    13,
+    11
+   ],
+   "13": [
+    14,
+    12
+   ],
+   "14": [
+    15,
+    13
+   ],
+   "15": [
+    10,
+    14
+   ],
+   "16": []
+  },
+  "allAdj": {
+   "1": [
+    2,
+    6
+   ],
+   "2": [
+    1,
+    3
+   ],
+   "3": [
+    2,
+    4
+   ],
+   "4": [
+    3,
+    5
+   ],
+   "5": [
+    4,
+    10,
+    16
+   ],
+   "6": [
+    11,
+    1,
+    7
+   ],
+   "7": [
+    6,
+    8
+   ],
+   "8": [
+    7,
+    9
+   ],
+   "9": [
+    8,
+    10
+   ],
+   "10": [
+    5,
+    15,
+    9,
+    16
+   ],
+   "11": [
+    12,
+    6
+   ],
+   "12": [
+    13,
+    11
+   ],
+   "13": [
+    14,
+    12
+   ],
+   "14": [
+    15,
+    13
+   ],
+   "15": [
+    10,
+    14
+   ],
+   "16": [
+    5,
+    10
+   ]
+  },
+  "fog": 0
+ },
+ "heroes": [
+  {
+   "kind": "hero",
+   "uid": 1,
+   "id": "cavitt_1507",
+   "name": "Rosh",
+   "title": "the Brawler-in-the-Cloud",
+   "species": [
+    "human",
+    "octopus",
+    "raven"
+   ],
+   "cards": [
+    "oct_cloak",
+    "oct_jet",
+    "rav_mob",
+    "rav_carrion",
+    "hum_throw",
+    "hum_mind"
+   ],
+   "reserve": [],
+   "up": {
+    "oct_cloak": [
+     0,
+     1
+    ],
+    "oct_jet": [
+     1,
+     0
+    ],
+    "rav_mob": [
+     2,
+     0
+    ],
+    "rav_carrion": [
+     1,
+     1
+    ],
+    "hum_throw": [
+     0,
+     0
+    ],
+    "hum_mind": [
+     0,
+     0
+    ]
+   },
+   "hp": 26,
+   "maxHp": 26,
+   "pos": 6,
+   "pool": 11,
+   "held": [
+    "C",
+    "AP",
+    "AP",
+    "T"
+   ],
+   "temp": [],
+   "track": [],
+   "states": {},
+   "gear": [],
+   "consumables": [],
+   "downed": false,
+   "upUnspent": 0,
+   "bound": {},
+   "stats": {
+    "dmgDealt": 0,
+    "dmgTaken": 0,
+    "kills": 0
+   },
+   "boons": [],
+   "faces": null,
+   "pets": [],
+   "heldDie": [
+    "C",
+    "plain",
+    "plain",
+    "plain"
+   ],
+   "rested": false,
+   "carrying": 0,
+   "roundFlags": {
+    "struck": false
+   },
+   "freeMove": 0
+  },
+  {
+   "kind": "hero",
+   "uid": 2,
+   "id": "ossa_9963",
+   "name": "Nedira",
+   "title": "the Bulwark",
+   "species": [
+    "human",
+    "hedgehog",
+    "tortoise"
+   ],
+   "cards": [
+    "tor_shell",
+    "tor_beak",
+    "heh_spines",
+    "heh_burst",
+    "hum_grip",
+    "hum_persist"
+   ],
+   "reserve": [],
+   "up": {
+    "tor_shell": [
+     1,
+     2
+    ],
+    "tor_beak": [
+     1,
+     0
+    ],
+    "heh_spines": [
+     1,
+     1
+    ],
+    "heh_burst": [
+     0,
+     0
+    ],
+    "hum_grip": [
+     0,
+     0
+    ],
+    "hum_persist": [
+     0,
+     0
+    ]
+   },
+   "hp": 26,
+   "maxHp": 26,
+   "pos": 7,
+   "pool": 11,
+   "held": [
+    "O",
+    "O",
+    "AP",
+    "AP"
+   ],
+   "temp": [],
+   "track": [],
+   "states": {},
+   "gear": [],
+   "consumables": [],
+   "downed": false,
+   "upUnspent": 0,
+   "bound": {},
+   "stats": {
+    "dmgDealt": 0,
+    "dmgTaken": 0,
+    "kills": 0
+   },
+   "boons": [],
+   "faces": null,
+   "pets": [],
+   "heldDie": [
+    "M",
+    "plain",
+    "plain",
+    "plain"
+   ],
+   "rested": false,
+   "carrying": 0,
+   "roundFlags": {
+    "struck": false
+   },
+   "freeMove": 0
+  }
+ ],
+ "enemies": [
+  {
+   "kind": "enemy",
+   "uid": 3,
+   "type": "biter",
+   "name": "Biter",
+   "glyph": "🦷",
+   "tier": 1,
+   "pos": 9,
+   "speed": 2,
+   "hp": 6,
+   "maxHp": 6,
+   "shield": 0,
+   "baseShield": 0,
+   "states": {},
+   "intent": {
+    "key": "hy:P",
+    "hy": true,
+    "target": 2,
+    "targetName": "Nedira",
+    "label": "Gnaw → Nedira (2)",
+    "dmg": 2,
+    "kind": "melee"
+   },
+   "alive": true,
+   "elite": false,
+   "boss": false,
+   "role": "swarm",
+   "anchoredPerm": false,
+   "spawnEvery": 0,
+   "spawnCounter": 0,
+   "phase": 1,
+   "ti": 0,
+   "clades": [
+    "mouse",
+    "crocodile",
+    "beetle"
+   ],
+   "hy": {
+    "traits": [
+     "jer_gnaw",
+     "cro_gape",
+     "btl_horn"
+    ],
+    "level": 1,
+    "P": 0,
+    "E": 0,
+    "cd": 0
+   }
+  },
+  {
+   "kind": "enemy",
+   "uid": 4,
+   "type": "biter",
+   "name": "Biter",
+   "glyph": "🦷",
+   "tier": 1,
+   "pos": 3,
+   "speed": 2,
+   "hp": 6,
+   "maxHp": 6,
+   "shield": 0,
+   "baseShield": 0,
+   "states": {},
+   "intent": {
+    "key": "hy:P3",
+    "hy": true,
+    "target": 1,
+    "targetName": "Rosh",
+    "label": "Lever → Rosh (2, push 1)",
+    "dmg": 2,
+    "kind": "melee"
+   },
+   "alive": true,
+   "elite": false,
+   "boss": false,
+   "role": "swarm",
+   "anchoredPerm": false,
+   "spawnEvery": 0,
+   "spawnCounter": 0,
+   "phase": 1,
+   "ti": 0,
+   "clades": [
+    "mouse",
+    "crocodile",
+    "beetle"
+   ],
+   "hy": {
+    "traits": [
+     "jer_burrow",
+     "cro_gape",
+     "btl_horn"
+    ],
+    "level": 1,
+    "P": 0,
+    "E": 0,
+    "cd": 0
+   }
+  },
+  {
+   "kind": "enemy",
+   "uid": 5,
+   "type": "stinger",
+   "name": "Stinger",
+   "glyph": "🪡",
+   "tier": 1,
+   "pos": 4,
+   "speed": 1,
+   "hp": 6,
+   "maxHp": 6,
+   "shield": 0,
+   "baseShield": 0,
+   "states": {},
+   "intent": {
+    "key": "sting",
+    "target": 1,
+    "targetName": "Rosh",
+    "label": "Sting → Rosh (2 zone)",
+    "dmg": 2,
+    "kind": "los"
+   },
+   "alive": true,
+   "elite": false,
+   "boss": false,
+   "role": "swarm",
+   "anchoredPerm": false,
+   "spawnEvery": 0,
+   "spawnCounter": 0,
+   "phase": 1,
+   "ti": 0,
+   "clades": [
+    "scorpion",
+    "hummingbird",
+    "lionfish"
+   ],
+   "hy": {
+    "traits": [
+     "sco_brood",
+     "hmb_torpor",
+     "lio_spines"
+    ],
+    "level": 1,
+    "P": 0,
+    "E": 0,
+    "cd": 0
+   }
+  }
+ ],
+ "decoys": [],
+ "pets": [],
+ "dusk": [],
+ "air": {
+  "M": 0,
+  "C": 0,
+  "S": 0,
+  "T": 0,
+  "O": 0
+ },
+ "fields": [],
+ "objective": {
+  "kind": "hold",
+  "node": 8,
+  "need": 7,
+  "held": 0,
+  "text": "Hold the beacon 7 rounds (a hero on or adjacent at round end)"
+ },
+ "clock": {
+  "value": 10,
+  "label": "Rounds left",
+  "onZero": "lose"
+ },
+ "spawns": [
+  {
+   "nodes": [
+    4,
+    14
+   ],
+   "every": 1,
+   "pool": [
+    "biter",
+    "biter",
+    "stinger"
+   ],
+   "startRound": 2,
+   "max": 3
+  }
+ ],
+ "hazardSpread": null,
+ "bonus": [
+  {
+   "achieved": null,
+   "id": "nolow",
+   "text": "No hero drops below 50%"
+  },
+  {
+   "achieved": null,
+   "id": "kills",
+   "text": "Destroy 6 foes",
+   "kills": 6
+  }
+ ],
+ "round": 1,
+ "phase": "hero",
+ "log": [
+  {
+   "r": 0,
+   "who": "dm",
+   "text": "A swarm pours from the spawn-nodes. Hold the beacon long enough for the Terminal to log the way through."
+  },
+  {
+   "r": 0,
+   "who": "sys",
+   "text": "Light gravity: Anything shoved or pulled goes 1 space further."
+  },
+  {
+   "r": 1,
+   "who": "sys",
+   "text": "— Round 1 —"
+  }
+ ],
+ "fx": [
+  {
+   "t": "roll",
+   "hero": 1,
+   "faces": [
+    "C",
+    "AP",
+    "AP",
+    "T"
+   ],
+   "kinds": [
+    "C",
+    "plain",
+    "plain",
+    "plain"
+   ],
+   "at": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "roll",
+   "hero": 2,
+   "faces": [
+    "O",
+    "O",
+    "AP",
+    "AP"
+   ],
+   "kinds": [
+    "M",
+    "plain",
+    "plain",
+    "plain"
+   ],
+   "at": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "round",
+   "round": 1
+  }
+ ],
+ "over": false,
+ "won": false,
+ "lost": false,
+ "purses": [
+  3,
+  3
+ ],
+ "owner": [
+  0,
+  1
+ ],
+ "secondWindUsed": false,
+ "stats": {
+  "kills": 0,
+  "lowHp": false,
+  "ambushDmg": 0,
+  "hazardDmg": 0,
+  "foundRound": null
+ },
+ "isBoss": false,
+ "page": "lagoon",
+ "place": {
+  "gravity": "light",
+  "g": 0.2,
+  "weather": "calm",
+  "wind": 0
+ },
+ "title": "The Thinning Swarm",
+ "eliteKind": null,
+ "spawnedCount": 0
+}

@@ -1,0 +1,3848 @@
+{
+ "engine": "prototypes/landfall/game/tumult-engine.js",
+ "note": "Every magnitude is the card function called at this pilot P and E (an Ethereal face asleep is resolved at the E that wakes it). `scaled` lists the options that were functions. Pilots are as \"Play now\" sets them out: T.heroFromPrebuilt then T.awaken.",
+ "rules": {
+  "VITALITY": 26,
+  "POOL": 15,
+  "ROLL": 4,
+  "ROLL_EL": 1,
+  "TRACK": 6,
+  "FACES": [
+   "M",
+   "C",
+   "S",
+   "T",
+   "O",
+   "AP",
+   "AP",
+   "AP",
+   "AP",
+   "AP",
+   "AP",
+   "AP",
+   "AP",
+   "AP",
+   "AP",
+   "AP",
+   "AP",
+   "AP",
+   "AP",
+   "AP"
+  ],
+  "ELEMENT_DICE": 1,
+  "FOE_HP": 185,
+  "HYBRID_FOES": 1,
+  "MOVE_AP": 1,
+  "INTERACT_AP": 2,
+  "RALLY_AP": 2,
+  "RALLY_HP": 8,
+  "HAZARD_DMG": 3,
+  "P_CAP": 3,
+  "E_CAP": 3,
+  "ETHEREAL_MIN_E": 1,
+  "START_AWAKE": 2,
+  "START_UP": 6,
+  "START_CARDS": 6,
+  "MAX_PER_SPECIES": 3,
+  "MAX_CARDS": 9,
+  "DOUBLE_UP": 1,
+  "GEAR_SLOTS": 2
+ },
+ "pilots": [
+  {
+   "id": "cavitt",
+   "name": "Rosh",
+   "title": "the Brawler-in-the-Cloud",
+   "role": "Striker",
+   "species": [
+    "human",
+    "octopus",
+    "raven"
+   ],
+   "hp": 26,
+   "upUnspent": 0,
+   "awakenChangedUp": false,
+   "instincts": [
+    {
+     "clade": "octopus",
+     "name": "Suckers",
+     "hook": "noPull",
+     "val": true,
+     "txt": "Nothing can pull you: your suckers hold."
+    },
+    {
+     "clade": "raven",
+     "name": "Watcher",
+     "hook": "spot",
+     "val": 2,
+     "txt": "As your turn begins, the nearest foe within 2 of you is Marked."
+    }
+   ],
+   "diceSet": [
+    "C",
+    "S",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain"
+   ],
+   "cards": [
+    {
+     "id": "oct_cloak",
+     "name": "Chromatic Cloak",
+     "el": "C",
+     "sig": 2,
+     "sp": "octopus",
+     "clades": [
+      "octopus"
+     ],
+     "P": 0,
+     "E": 1,
+     "flavor": "Paints its skin in an eyeblink.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Blend",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "self",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 0,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "hidden",
+         "dur": 1,
+         "scaled": [
+          "dur"
+         ]
+        },
+        {
+         "v": "shield",
+         "val": 1,
+         "dur": 1
+        }
+       ],
+       "txt": "Match your surroundings: Hidden 1 (breaks if you move) and Shield 1.",
+       "foeAbility": {
+        "n": "Blend",
+        "hy": true,
+        "kind": "ward",
+        "ward": 1
+       }
+      },
+      {
+       "key": "E",
+       "n": "Vanish",
+       "ethereal": true,
+       "awake": true,
+       "needE": 1,
+       "ap": 0,
+       "el": 2,
+       "elt": "C",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "self",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 0,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "hidden",
+         "dur": 2,
+         "canMove": true,
+         "scaled": [
+          "dur"
+         ]
+        },
+        {
+         "v": "shield",
+         "val": 0,
+         "dur": 1,
+         "min": 1,
+         "scaled": [
+          "val"
+         ]
+        }
+       ],
+       "txt": "Bend light: Hidden 2 rounds and you may move while Hidden.",
+       "foeAbility": {
+        "n": "Vanish",
+        "hy": true,
+        "kind": "ward",
+        "ward": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "oct_jet",
+     "name": "Jet Propulsion",
+     "el": "M",
+     "sig": 0,
+     "sp": "octopus",
+     "clades": [
+      "octopus"
+     ],
+     "P": 1,
+     "E": 0,
+     "flavor": "Launch yourself and shove them the other way.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Jet",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "node_move",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 1,
+        "E": 0
+       },
+       "fx": [
+        {
+         "v": "move",
+         "n": 2,
+         "scaled": [
+          "n"
+         ]
+        }
+       ],
+       "txt": "Burst 2 in any direction.",
+       "foeAbility": null
+      },
+      {
+       "key": "E",
+       "n": "Recoil Slam",
+       "ethereal": true,
+       "awake": false,
+       "needE": 1,
+       "ap": 2,
+       "el": 1,
+       "elt": "M",
+       "cd": 2,
+       "dur": 0,
+       "tgt": "foe_melee",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 1,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "strike",
+         "kind": "melee",
+         "dmg": 3,
+         "scaled": [
+          "dmg"
+         ]
+        },
+        {
+         "v": "force",
+         "kind": "push",
+         "n": 1,
+         "scaled": [
+          "n"
+         ]
+        },
+        {
+         "v": "anchor",
+         "who": "foe",
+         "dur": 1,
+         "ifAir": "C"
+        },
+        {
+         "v": "move",
+         "n": 1,
+         "free": true
+        }
+       ],
+       "txt": "Melee 3, shove the foe 1, and recoil 1 node. Draws on Charge in the air: the foe is also Anchored 1.",
+       "foeAbility": {
+        "n": "Recoil Slam",
+        "hy": true,
+        "kind": "melee",
+        "dmg": 3,
+        "anchor": 1,
+        "push": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "rav_mob",
+     "name": "Mob",
+     "el": "C",
+     "sig": 0,
+     "sp": "raven",
+     "clades": [
+      "raven"
+     ],
+     "P": 2,
+     "E": 0,
+     "flavor": "Every raven in the valley, at the owl, at once.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Harry",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "foe_r2",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 2,
+        "E": 0
+       },
+       "fx": [
+        {
+         "v": "strike",
+         "kind": "los",
+         "dmg": 3,
+         "scaled": [
+          "dmg"
+         ]
+        },
+        {
+         "v": "weaken",
+         "val": 1,
+         "dur": 1
+        },
+        {
+         "v": "empower",
+         "val": 1,
+         "uses": 1,
+         "dur": 2,
+         "target": "ally"
+        }
+       ],
+       "txt": "Harry a foe within 2: it takes 3 and is Weakened 1 this round, and an ally's next hit deals +1.",
+       "foeAbility": {
+        "n": "Harry",
+        "hy": true,
+        "kind": "los",
+        "dmg": 3,
+        "weaken": 1
+       }
+      },
+      {
+       "key": "E",
+       "n": "Call the Mob",
+       "ethereal": true,
+       "awake": false,
+       "needE": 1,
+       "ap": 1,
+       "el": 1,
+       "elt": "C",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "foe_r3",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 2,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "mark"
+        },
+        {
+         "v": "mark",
+         "n": 1,
+         "dur": 3,
+         "scaled": [
+          "n"
+         ]
+        },
+        {
+         "v": "empower",
+         "val": 1,
+         "uses": 1,
+         "dur": 2,
+         "party": true,
+         "scaled": [
+          "val"
+         ]
+        }
+       ],
+       "txt": "Point the mob at a foe within 3: it is Marked (+2 to the next hit, +1 to every hit for 3 rounds), and all heroes' next hit deals +1.",
+       "foeAbility": null
+      }
+     ]
+    },
+    {
+     "id": "rav_carrion",
+     "name": "Carrion Wing",
+     "el": "S",
+     "sig": 0,
+     "sp": "raven",
+     "clades": [
+      "raven"
+     ],
+     "P": 1,
+     "E": 1,
+     "flavor": "It knows a fight is coming before the fighters do.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Circle Down",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "node_move",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 1,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "move",
+         "n": 2,
+         "ignoreFoes": true,
+         "scaled": [
+          "n"
+         ]
+        },
+        {
+         "v": "reveal",
+         "radius": 1,
+         "dur": 1
+        }
+       ],
+       "txt": "Circle down 2, over foes, and see everything beside where you land.",
+       "foeAbility": null
+      },
+      {
+       "key": "E",
+       "n": "Pick the Weak",
+       "ethereal": true,
+       "awake": true,
+       "needE": 1,
+       "ap": 1,
+       "el": 1,
+       "elt": "S",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "node_tele",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 1,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "blink",
+         "reach": 3,
+         "dest": "adjTarget",
+         "scaled": [
+          "reach"
+         ]
+        },
+        {
+         "v": "strike",
+         "kind": "melee",
+         "dmg": 3,
+         "scaled": [
+          "dmg"
+         ]
+        },
+        {
+         "v": "execute",
+         "threshold": 2,
+         "scaled": [
+          "threshold"
+         ]
+        },
+        {
+         "v": "execute",
+         "threshold": 5,
+         "ifAir": "M",
+         "scaled": [
+          "threshold"
+         ]
+        }
+       ],
+       "txt": "Drop beside a foe within 3 and peck it for 3; if that leaves it at 2 hp or less, it falls. Draws on Mass in the air: it falls at 5 or less.",
+       "foeAbility": {
+        "n": "Pick the Weak",
+        "hy": true,
+        "kind": "melee",
+        "dmg": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "hum_throw",
+     "name": "Throwing Arm",
+     "el": "M",
+     "sig": 0,
+     "sp": "human",
+     "clades": [
+      "human"
+     ],
+     "P": 0,
+     "E": 0,
+     "flavor": "The one ranged attack no other species does naturally.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Hurl",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "foe_los",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 0
+       },
+       "fx": [
+        {
+         "v": "strike",
+         "kind": "los",
+         "dmg": 2,
+         "scaled": [
+          "dmg"
+         ]
+        }
+       ],
+       "txt": "Zone strike for 2.",
+       "foeAbility": {
+        "n": "Hurl",
+        "hy": true,
+        "kind": "los",
+        "dmg": 2
+       }
+      },
+      {
+       "key": "E",
+       "n": "Heavy Throw",
+       "ethereal": true,
+       "awake": false,
+       "needE": 1,
+       "ap": 0,
+       "el": 2,
+       "elt": "M",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "ally_throw",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 0,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "throw",
+         "reach": 3,
+         "height": true,
+         "scaled": [
+          "reach"
+         ]
+        }
+       ],
+       "txt": "Throw your ally from beside you onto a free space within 3 of you, ledges included.",
+       "foeAbility": null
+      }
+     ]
+    },
+    {
+     "id": "hum_mind",
+     "name": "Theory of Mind",
+     "el": "T",
+     "sig": 2,
+     "sp": "human",
+     "clades": [
+      "human",
+      "orangutan"
+     ],
+     "P": 0,
+     "E": 0,
+     "flavor": "A brain that models other minds.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Read",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "foe_any",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 0
+       },
+       "fx": [
+        {
+         "v": "mark"
+        },
+        {
+         "v": "weaken",
+         "val": 0,
+         "dur": 1,
+         "scaled": [
+          "val"
+         ]
+        }
+       ],
+       "txt": "Mark a foe: the next hit on it deals +2.",
+       "foeAbility": {
+        "n": "Read",
+        "hy": true,
+        "weaken": 1,
+        "kind": "los",
+        "dmg": 1
+       }
+      },
+      {
+       "key": "E",
+       "n": "Pre-empt",
+       "ethereal": true,
+       "awake": false,
+       "needE": 1,
+       "ap": 0,
+       "el": 2,
+       "elt": "T",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "foe_any",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "aim",
+         "radius": 0,
+         "scaled": [
+          "radius"
+         ]
+        }
+       ],
+       "txt": "Read a foe: this round its attack is Aimed, at the space its target stands on now. Step away and it strikes whoever stands there then, foe or pilot.",
+       "foeAbility": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marish",
+   "name": "Ekora",
+   "title": "the Tidewarden",
+   "role": "Controller",
+   "species": [
+    "human",
+    "otter",
+    "eel"
+   ],
+   "hp": 26,
+   "upUnspent": 0,
+   "awakenChangedUp": false,
+   "instincts": [
+    {
+     "clade": "otter",
+     "name": "Pocket Stone",
+     "hook": "missionStart",
+     "val": {
+      "bank": "AP"
+     },
+     "txt": "You start each mission with 1 AP already banked: the stone you keep."
+    },
+    {
+     "clade": "eel",
+     "name": "Live Wire",
+     "hook": "fieldDur",
+     "val": 1,
+     "txt": "Every Field you lay that has rounds lasts 1 round longer."
+    }
+   ],
+   "diceSet": [
+    "C",
+    "C",
+    "T",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain"
+   ],
+   "cards": [
+    {
+     "id": "eel_discharge",
+     "name": "Electric Discharge",
+     "el": "C",
+     "sig": 2,
+     "sp": "eel",
+     "clades": [
+      "eel"
+     ],
+     "P": 0,
+     "E": 2,
+     "flavor": "600 volts.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Jolt",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "foe_los",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 2
+       },
+       "fx": [
+        {
+         "v": "strike",
+         "kind": "los",
+         "dmg": 2,
+         "scaled": [
+          "dmg"
+         ]
+        }
+       ],
+       "txt": "Zone strike for 2.",
+       "foeAbility": {
+        "n": "Jolt",
+        "hy": true,
+        "kind": "los",
+        "dmg": 2
+       }
+      },
+      {
+       "key": "E",
+       "n": "Tesla Cascade",
+       "ethereal": true,
+       "awake": true,
+       "needE": 1,
+       "ap": 1,
+       "el": 3,
+       "elt": "C",
+       "cd": 4,
+       "dur": 0,
+       "tgt": "foe_los",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 2
+       },
+       "fx": [
+        {
+         "v": "link",
+         "within": 3,
+         "dur": 1,
+         "scaled": [
+          "within"
+         ]
+        },
+        {
+         "v": "strike",
+         "kind": "los",
+         "dmg": 6,
+         "scaled": [
+          "dmg"
+         ]
+        }
+       ],
+       "txt": "Arc it: Link the target to the nearest foe within 3 of it this round, then strike it for 6: the Linked foe takes the same.",
+       "foeAbility": {
+        "n": "Tesla Cascade",
+        "hy": true,
+        "kind": "los",
+        "dmg": 6
+       }
+      }
+     ]
+    },
+    {
+     "id": "eel_electro",
+     "name": "Electroreception",
+     "el": "S",
+     "sig": 2,
+     "sp": "eel",
+     "clades": [
+      "eel"
+     ],
+     "P": 0,
+     "E": 0,
+     "flavor": "The world through its own electric field.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Sense",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "self",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 0
+       },
+       "fx": [
+        {
+         "v": "reveal",
+         "radius": 2,
+         "dur": 1,
+         "scaled": [
+          "radius"
+         ]
+        },
+        {
+         "v": "strike",
+         "kind": "los",
+         "dmg": 1,
+         "trueDmg": true,
+         "nearest": true,
+         "scaled": [
+          "dmg"
+         ]
+        }
+       ],
+       "txt": "Sense bioelectric fields: reveal within 2, and jolt the nearest foe in your zone for 1 true damage.",
+       "foeAbility": {
+        "n": "Sense",
+        "hy": true,
+        "kind": "los",
+        "dmg": 1
+       }
+      },
+      {
+       "key": "E",
+       "n": "Field Map",
+       "ethereal": true,
+       "awake": false,
+       "needE": 1,
+       "ap": 0,
+       "el": 1,
+       "elt": "S",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "party",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "reveal",
+         "radius": 2,
+         "dur": 3,
+         "scaled": [
+          "radius",
+          "dur"
+         ]
+        },
+        {
+         "v": "shield",
+         "val": 1,
+         "dur": 3,
+         "party": true,
+         "scaled": [
+          "dur"
+         ]
+        }
+       ],
+       "txt": "Cast your field out to 2 for 3 rounds: everything in it revealed and unable to Hide, and all heroes hold Shield 1 as long.",
+       "foeAbility": {
+        "n": "Field Map",
+        "hy": true,
+        "kind": "ward",
+        "ward": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "wea_musk",
+     "name": "Musk",
+     "el": "C",
+     "sig": 0,
+     "sp": "otter",
+     "clades": [
+      "otter",
+      "badger",
+      "red_panda"
+     ],
+     "P": 0,
+     "E": 2,
+     "flavor": "A smell with an opinion.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Musk",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "self",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 2
+       },
+       "fx": [
+        {
+         "v": "weaken",
+         "val": 1,
+         "dur": 1,
+         "area": "adj",
+         "scaled": [
+          "dur"
+         ]
+        },
+        {
+         "v": "shield",
+         "val": 1,
+         "next": true
+        }
+       ],
+       "txt": "Foes beside you are Weakened 1 for 1 round; Shield: the next hit on you is 1 less.",
+       "foeAbility": null
+      },
+      {
+       "key": "E",
+       "n": "Reek",
+       "ethereal": true,
+       "awake": true,
+       "needE": 1,
+       "ap": 1,
+       "el": 1,
+       "elt": "C",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "self",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 2
+       },
+       "fx": [
+        {
+         "v": "field",
+         "radius": 1,
+         "on": "end",
+         "dur": 3,
+         "fx": [
+          {
+           "kw": "weaken",
+           "n": 1
+          }
+         ]
+        },
+        {
+         "v": "weaken",
+         "val": 1,
+         "dur": 3,
+         "area": "radius",
+         "radius": 2,
+         "scaled": [
+          "dur"
+         ]
+        }
+       ],
+       "txt": "Every foe within 2 is Weakened 1 for 3 rounds, and a Field reeks on and beside your space for 3 rounds: foes ending the round there are Weakened 1.",
+       "foeAbility": null
+      }
+     ]
+    },
+    {
+     "id": "ott_kelp",
+     "name": "Kelp Anchor",
+     "el": "T",
+     "sig": 0,
+     "sp": "otter",
+     "clades": [
+      "otter"
+     ],
+     "P": 0,
+     "E": 1,
+     "flavor": "Tied to the forest so the tide can't take you.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Wrap",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "self",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "anchor",
+         "who": "self",
+         "dur": 1,
+         "scaled": [
+          "dur"
+         ]
+        },
+        {
+         "v": "shield",
+         "val": 1,
+         "dur": 1
+        },
+        {
+         "v": "heal",
+         "n": 1
+        }
+       ],
+       "txt": "Wrap yourself in place: nothing can push or pull you for 1 round; Shield 1 and heal 1.",
+       "foeAbility": {
+        "n": "Wrap",
+        "hy": true,
+        "kind": "ward",
+        "ward": 1
+       }
+      },
+      {
+       "key": "E",
+       "n": "Kelp Bed",
+       "ethereal": true,
+       "awake": true,
+       "needE": 1,
+       "ap": 1,
+       "el": 1,
+       "elt": "T",
+       "cd": 4,
+       "dur": 0,
+       "tgt": "party",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "anchor",
+         "who": "self",
+         "dur": 2,
+         "scaled": [
+          "dur"
+         ]
+        },
+        {
+         "v": "anchor",
+         "who": "ally",
+         "dur": 2,
+         "scaled": [
+          "dur"
+         ]
+        },
+        {
+         "v": "heal",
+         "n": 1,
+         "party": true
+        }
+       ],
+       "txt": "You and an ally can't be pushed or pulled for 2 rounds, and all heroes heal 1.",
+       "foeAbility": {
+        "n": "Kelp Bed",
+        "hy": true,
+        "kind": "mend",
+        "heal": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "hum_persist",
+     "name": "Persistence",
+     "el": "T",
+     "sig": 0,
+     "sp": "human",
+     "clades": [
+      "human"
+     ],
+     "P": 0,
+     "E": 0,
+     "flavor": "A body tuned for relentless endurance.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Pace",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "node_move",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 0,
+        "E": 0
+       },
+       "fx": [
+        {
+         "v": "cleanse"
+        },
+        {
+         "v": "move",
+         "n": 1,
+         "scaled": [
+          "n"
+         ]
+        }
+       ],
+       "txt": "Shrug off Anchored/Weakened, then move 1.",
+       "foeAbility": null
+      },
+      {
+       "key": "E",
+       "n": "Second Wind",
+       "ethereal": true,
+       "awake": false,
+       "needE": 1,
+       "ap": 0,
+       "el": 2,
+       "elt": "T",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "self",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "rewind",
+         "cap": 6,
+         "scaled": [
+          "cap"
+         ]
+        }
+       ],
+       "txt": "Brace to recover: at round end, regain all the vitality you lose from now until then, up to 6.",
+       "foeAbility": null
+      }
+     ]
+    },
+    {
+     "id": "hum_tool",
+     "name": "Tool Use",
+     "el": "S",
+     "sig": 2,
+     "sp": "human",
+     "clades": [
+      "human",
+      "orangutan",
+      "otter",
+      "heron"
+     ],
+     "P": 1,
+     "E": 0,
+     "flavor": "Hands that build a lever for anything.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Improvise",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "self",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 1,
+        "E": 0
+       },
+       "fx": [
+        {
+         "v": "empower",
+         "val": 2,
+         "uses": 1,
+         "dur": 1,
+         "scaled": [
+          "val"
+         ]
+        }
+       ],
+       "txt": "Your next strike this turn deals +2.",
+       "foeAbility": null
+      },
+      {
+       "key": "E",
+       "n": "Reach Rig",
+       "ethereal": true,
+       "awake": false,
+       "needE": 1,
+       "ap": 1,
+       "el": 1,
+       "elt": "S",
+       "cd": 2,
+       "dur": 0,
+       "tgt": "node_r2",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 1,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "interact",
+         "range": 2,
+         "scaled": [
+          "range"
+         ]
+        },
+        {
+         "v": "shield",
+         "val": 1,
+         "next": true,
+         "scaled": [
+          "val"
+         ]
+        }
+       ],
+       "txt": "Interact with an objective up to 2 nodes away (not one up on a ledge), and brace behind the rig: Shield: the next hit on you is 1 less.",
+       "foeAbility": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ossa",
+   "name": "Nedira",
+   "title": "the Bulwark",
+   "role": "Bulwark",
+   "species": [
+    "human",
+    "hedgehog",
+    "tortoise"
+   ],
+   "hp": 26,
+   "upUnspent": 0,
+   "awakenChangedUp": false,
+   "instincts": [
+    {
+     "clade": "hedgehog",
+     "name": "Spines",
+     "hook": "thornsBonus",
+     "val": 1,
+     "txt": "Every Thorns you gain is 1 more."
+    },
+    {
+     "clade": "tortoise",
+     "name": "Shell",
+     "hook": "shieldBonus",
+     "val": 1,
+     "txt": "Every Shield you gain is 1 more."
+    }
+   ],
+   "diceSet": [
+    "M",
+    "M",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain"
+   ],
+   "cards": [
+    {
+     "id": "tor_shell",
+     "name": "Shell",
+     "el": "M",
+     "sig": 2,
+     "sp": "tortoise",
+     "clades": [
+      "tortoise",
+      "snail"
+     ],
+     "P": 1,
+     "E": 2,
+     "flavor": "A house, a fortress and a back, all one bone.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Shell Up",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "self",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 1,
+        "E": 2
+       },
+       "fx": [
+        {
+         "v": "cleanse",
+         "ward": 1
+        },
+        {
+         "v": "shield",
+         "val": 3,
+         "dur": 1,
+         "scaled": [
+          "val"
+         ]
+        }
+       ],
+       "txt": "Shield 3 this round, and Cleanse, and you can't be Weakened or Anchored by a foe.",
+       "foeAbility": {
+        "n": "Shell Up",
+        "hy": true,
+        "kind": "ward",
+        "ward": 3
+       }
+      },
+      {
+       "key": "E",
+       "n": "House on Your Back",
+       "ethereal": true,
+       "awake": true,
+       "needE": 1,
+       "ap": 1,
+       "el": 1,
+       "elt": "M",
+       "cd": 4,
+       "dur": 0,
+       "tgt": "self",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 1,
+        "E": 2
+       },
+       "fx": [
+        {
+         "v": "shield",
+         "val": 5,
+         "dur": 2,
+         "scaled": [
+          "val"
+         ]
+        },
+        {
+         "v": "shield",
+         "val": 1,
+         "dur": 1,
+         "party": true,
+         "allyRange": 1
+        },
+        {
+         "v": "thorns",
+         "val": 3,
+         "next": true,
+         "push": 1,
+         "dur": 2,
+         "scaled": [
+          "val"
+         ]
+        }
+       ],
+       "txt": "Shield 5 for 2 rounds; an ally beside you holds Shield 1 this round, and Thorns: the next foe to hit you in melee takes 3 and is pushed 1.",
+       "foeAbility": {
+        "n": "House on Your Back",
+        "hy": true,
+        "kind": "ward",
+        "ward": 5
+       }
+      }
+     ]
+    },
+    {
+     "id": "tor_beak",
+     "name": "Beak Snap",
+     "el": "M",
+     "sig": 0,
+     "sp": "tortoise",
+     "clades": [
+      "tortoise"
+     ],
+     "P": 1,
+     "E": 0,
+     "flavor": "No teeth, just an edge like shears.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Snap",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "foe_melee",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 1,
+        "E": 0
+       },
+       "fx": [
+        {
+         "v": "stripShield",
+         "amount": 1
+        },
+        {
+         "v": "strike",
+         "kind": "melee",
+         "dmg": 4,
+         "scaled": [
+          "dmg"
+         ]
+        }
+       ],
+       "txt": "Snap: it loses 1 Shield, then melee 4.",
+       "foeAbility": {
+        "n": "Snap",
+        "hy": true,
+        "kind": "melee",
+        "dmg": 4
+       }
+      },
+      {
+       "key": "E",
+       "n": "Shear",
+       "ethereal": true,
+       "awake": false,
+       "needE": 1,
+       "ap": 1,
+       "el": 1,
+       "elt": "M",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "foe_melee",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 1,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "strike",
+         "kind": "melee",
+         "dmg": 4,
+         "pierce": true,
+         "scaled": [
+          "dmg"
+         ]
+        },
+        {
+         "v": "weaken",
+         "val": 1,
+         "dur": 1
+        }
+       ],
+       "txt": "Shear with the beak's edge: melee 4 that ignores Shield, and it is Weakened 1 this round.",
+       "foeAbility": {
+        "n": "Shear",
+        "hy": true,
+        "kind": "melee",
+        "dmg": 4,
+        "weaken": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "heh_spines",
+     "name": "Spines",
+     "el": "M",
+     "sig": 0,
+     "sp": "hedgehog",
+     "clades": [
+      "hedgehog"
+     ],
+     "P": 1,
+     "E": 1,
+     "flavor": "Five thousand spines, all pointing out.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Prickle",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "self",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 1,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "thorns",
+         "val": 2,
+         "dur": 1,
+         "scaled": [
+          "val"
+         ]
+        },
+        {
+         "v": "shield",
+         "val": 1,
+         "dur": 1
+        }
+       ],
+       "txt": "Shield 1 this round; any foe that hits you in melee takes 2.",
+       "foeAbility": {
+        "n": "Prickle",
+        "hy": true,
+        "kind": "ward",
+        "ward": 1
+       }
+      },
+      {
+       "key": "E",
+       "n": "Bristling Ball",
+       "ethereal": true,
+       "awake": true,
+       "needE": 1,
+       "ap": 1,
+       "el": 1,
+       "elt": "M",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "self",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 1,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "thorns",
+         "val": 3,
+         "dur": 2,
+         "scaled": [
+          "val"
+         ]
+        },
+        {
+         "v": "weaken",
+         "val": 1,
+         "dur": 1,
+         "area": "adj"
+        }
+       ],
+       "txt": "For 2 rounds any foe that hits you in melee takes 3; every foe beside you is Weakened 1 this round.",
+       "foeAbility": null
+      }
+     ]
+    },
+    {
+     "id": "heh_burst",
+     "name": "Spine Burst",
+     "el": "M",
+     "sig": 0,
+     "sp": "hedgehog",
+     "clades": [
+      "hedgehog"
+     ],
+     "P": 0,
+     "E": 0,
+     "flavor": "Curled tight, then all at once.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Unroll",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "foe_adj_all",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 0,
+        "E": 0
+       },
+       "fx": [
+        {
+         "v": "strike",
+         "kind": "area",
+         "dmg": 1,
+         "scaled": [
+          "dmg"
+         ]
+        }
+       ],
+       "txt": "Uncurl with a snap: every foe beside you takes 1.",
+       "foeAbility": {
+        "n": "Unroll",
+        "hy": true,
+        "kind": "area",
+        "dmg": 1
+       }
+      },
+      {
+       "key": "E",
+       "n": "Pop",
+       "ethereal": true,
+       "awake": false,
+       "needE": 1,
+       "ap": 1,
+       "el": 1,
+       "elt": "M",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "foe_adj_all",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 0,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "strike",
+         "kind": "area",
+         "dmg": 3,
+         "scaled": [
+          "dmg"
+         ]
+        },
+        {
+         "v": "force",
+         "kind": "push",
+         "n": 1,
+         "area": true
+        },
+        {
+         "v": "force",
+         "kind": "push",
+         "n": 1,
+         "area": true,
+         "ifAir": "S"
+        },
+        {
+         "v": "shield",
+         "val": 1,
+         "dur": 1
+        }
+       ],
+       "txt": "Every foe beside you takes 3 and is pushed 1; hold Shield 1 this round. Draws on Space in the air: they are pushed 1 more.",
+       "foeAbility": {
+        "n": "Pop",
+        "hy": true,
+        "kind": "area",
+        "dmg": 3,
+        "push": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "hum_grip",
+     "name": "Opposable Grip",
+     "el": "M",
+     "sig": 0,
+     "sp": "human",
+     "clades": [
+      "human",
+      "orangutan",
+      "lemur",
+      "mandrill",
+      "red_panda",
+      "parrot"
+     ],
+     "P": 0,
+     "E": 0,
+     "flavor": "Multiply your force far past your size.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Manipulate",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "foe_melee",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 0,
+        "E": 0
+       },
+       "fx": [
+        {
+         "v": "strike",
+         "kind": "melee",
+         "dmg": 1,
+         "scaled": [
+          "dmg"
+         ]
+        },
+        {
+         "v": "weaken",
+         "val": 1,
+         "dur": 1
+        }
+       ],
+       "txt": "Melee 1 and Weaken 1 (its next hit deals −1).",
+       "foeAbility": {
+        "n": "Manipulate",
+        "hy": true,
+        "kind": "melee",
+        "dmg": 1,
+        "weaken": 1
+       }
+      },
+      {
+       "key": "E",
+       "n": "Leverage",
+       "ethereal": true,
+       "awake": false,
+       "needE": 1,
+       "ap": 0,
+       "el": 1,
+       "elt": "M",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "foe_melee",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 0,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "strike",
+         "kind": "melee",
+         "dmg": 2,
+         "scaled": [
+          "dmg"
+         ]
+        },
+        {
+         "v": "anchor",
+         "who": "foe",
+         "dur": 2,
+         "scaled": [
+          "dur"
+         ]
+        }
+       ],
+       "txt": "Melee 2 and Anchor the foe for 2 rounds (it cannot move).",
+       "foeAbility": {
+        "n": "Leverage",
+        "hy": true,
+        "kind": "melee",
+        "dmg": 2,
+        "anchor": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "hum_persist",
+     "name": "Persistence",
+     "el": "T",
+     "sig": 0,
+     "sp": "human",
+     "clades": [
+      "human"
+     ],
+     "P": 0,
+     "E": 0,
+     "flavor": "A body tuned for relentless endurance.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Pace",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "node_move",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 0,
+        "E": 0
+       },
+       "fx": [
+        {
+         "v": "cleanse"
+        },
+        {
+         "v": "move",
+         "n": 1,
+         "scaled": [
+          "n"
+         ]
+        }
+       ],
+       "txt": "Shrug off Anchored/Weakened, then move 1.",
+       "foeAbility": null
+      },
+      {
+       "key": "E",
+       "n": "Second Wind",
+       "ethereal": true,
+       "awake": false,
+       "needE": 1,
+       "ap": 0,
+       "el": 2,
+       "elt": "T",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "self",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "rewind",
+         "cap": 6,
+         "scaled": [
+          "cap"
+         ]
+        }
+       ],
+       "txt": "Brace to recover: at round end, regain all the vitality you lose from now until then, up to 6.",
+       "foeAbility": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "veil",
+   "name": "Echo",
+   "title": "the Nightwing",
+   "role": "Scout",
+   "species": [
+    "human",
+    "mouse",
+    "owl"
+   ],
+   "hp": 26,
+   "upUnspent": 0,
+   "awakenChangedUp": false,
+   "instincts": [
+    {
+     "clade": "mouse",
+     "name": "Scurry",
+     "hook": "blinkReach",
+     "val": 1,
+     "txt": "Your Blinks reach 1 further."
+    },
+    {
+     "clade": "owl",
+     "name": "Night Sight",
+     "hook": "keen",
+     "val": 1,
+     "txt": "Your reveals reach 1 further, and Hidden foes beside you are revealed as your turn begins."
+    }
+   ],
+   "diceSet": [
+    "S",
+    "T",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain"
+   ],
+   "cards": [
+    {
+     "id": "owl_silent",
+     "name": "Silent Flight",
+     "el": "S",
+     "sig": 2,
+     "sp": "owl",
+     "clades": [
+      "owl"
+     ],
+     "P": 1,
+     "E": 1,
+     "flavor": "Comb-edged feathers erase the sound of flight.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Glide",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "node_move",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 1,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "move",
+         "n": 2,
+         "scaled": [
+          "n"
+         ]
+        },
+        {
+         "v": "empower",
+         "val": 2,
+         "uses": 1,
+         "dur": 1
+        }
+       ],
+       "txt": "Move 2; your next strike this turn deals +2 (surprise).",
+       "foeAbility": null
+      },
+      {
+       "key": "E",
+       "n": "Dampen",
+       "ethereal": true,
+       "awake": true,
+       "needE": 1,
+       "ap": 1,
+       "el": 1,
+       "elt": "S",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "node_tele",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 1,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "blink",
+         "reach": 2,
+         "scaled": [
+          "reach"
+         ]
+        },
+        {
+         "v": "hidden",
+         "dur": 2,
+         "canMove": true,
+         "scaled": [
+          "dur"
+         ]
+        }
+       ],
+       "txt": "Erase your presence: blink 2 and stay Hidden for 2 rounds even while moving.",
+       "foeAbility": null
+      }
+     ]
+    },
+    {
+     "id": "owl_sound",
+     "name": "Sound Mapping",
+     "el": "S",
+     "sig": 2,
+     "sp": "owl",
+     "clades": [
+      "owl"
+     ],
+     "P": 1,
+     "E": 0,
+     "flavor": "Offset ears triangulate prey in total darkness.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Listen",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "self",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 1,
+        "E": 0
+       },
+       "fx": [
+        {
+         "v": "reveal",
+         "radius": 3,
+         "dur": 1,
+         "scaled": [
+          "radius"
+         ]
+        },
+        {
+         "v": "move",
+         "n": 1,
+         "free": true
+        }
+       ],
+       "txt": "Reveal everything within 3 by ear alone, then take one free step.",
+       "foeAbility": null
+      },
+      {
+       "key": "E",
+       "n": "Acoustic Map",
+       "ethereal": true,
+       "awake": false,
+       "needE": 1,
+       "ap": 0,
+       "el": 1,
+       "elt": "S",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "self",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 1,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "reveal",
+         "radius": 3,
+         "dur": 3,
+         "scaled": [
+          "radius",
+          "dur"
+         ]
+        },
+        {
+         "v": "shield",
+         "val": 1,
+         "next": true,
+         "scaled": [
+          "val"
+         ]
+        }
+       ],
+       "txt": "A 3-D map of everything within 3 for 3 rounds — hidden foes and hidden objectives there all pinpointed, and you hear Shield: the next hit on you coming: it deals 1 less.",
+       "foeAbility": null
+      }
+     ]
+    },
+    {
+     "id": "owl_talon",
+     "name": "Talon Strike",
+     "el": "M",
+     "sig": 0,
+     "sp": "owl",
+     "clades": [
+      "owl",
+      "eagle",
+      "hawk"
+     ],
+     "P": 1,
+     "E": 0,
+     "flavor": "Crushing grip.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Grip",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "foe_melee",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 1,
+        "E": 0
+       },
+       "fx": [
+        {
+         "v": "strike",
+         "kind": "melee",
+         "dmg": 3,
+         "scaled": [
+          "dmg"
+         ]
+        },
+        {
+         "v": "weaken",
+         "val": 1,
+         "dur": 1
+        }
+       ],
+       "txt": "Melee 3 and Weaken 1.",
+       "foeAbility": {
+        "n": "Grip",
+        "hy": true,
+        "kind": "melee",
+        "dmg": 3,
+        "weaken": 1
+       }
+      },
+      {
+       "key": "E",
+       "n": "Pin",
+       "ethereal": true,
+       "awake": false,
+       "needE": 1,
+       "ap": 2,
+       "el": 1,
+       "elt": "M",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "foe_melee",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 1,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "strike",
+         "kind": "melee",
+         "dmg": 4,
+         "scaled": [
+          "dmg"
+         ]
+        },
+        {
+         "v": "anchor",
+         "who": "foe",
+         "dur": 2,
+         "scaled": [
+          "dur"
+         ]
+        },
+        {
+         "v": "weaken",
+         "val": 2,
+         "dur": 1,
+         "ifHpBelow": 9
+        }
+       ],
+       "txt": "Melee 4 and pin: Anchored 2; prey left at 8 hp or less is also Weakened 2.",
+       "foeAbility": {
+        "n": "Pin",
+        "hy": true,
+        "kind": "melee",
+        "dmg": 4,
+        "weaken": 2,
+        "anchor": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "mou_scurry",
+     "name": "Scurry",
+     "el": "S",
+     "sig": 0,
+     "sp": "mouse",
+     "clades": [
+      "mouse"
+     ],
+     "P": 0,
+     "E": 0,
+     "flavor": "Along the wall, never across the floor.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Scurry",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "node_move",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 0,
+        "E": 0
+       },
+       "fx": [
+        {
+         "v": "move",
+         "n": 1,
+         "scaled": [
+          "n"
+         ]
+        }
+       ],
+       "txt": "Move 1.",
+       "foeAbility": null
+      },
+      {
+       "key": "E",
+       "n": "Every Which Way",
+       "ethereal": true,
+       "awake": false,
+       "needE": 1,
+       "ap": 1,
+       "el": 1,
+       "elt": "S",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "node_move",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 0,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "move",
+         "n": 4,
+         "ignoreFoes": true,
+         "scaled": [
+          "n"
+         ]
+        },
+        {
+         "v": "shield",
+         "val": 2,
+         "next": true,
+         "scaled": [
+          "val"
+         ]
+        }
+       ],
+       "txt": "Move 4, through foes; Shield: the next hit on you is 2 less.",
+       "foeAbility": null
+      }
+     ]
+    },
+    {
+     "id": "mou_tiny",
+     "name": "Tiny Target",
+     "el": "T",
+     "sig": 0,
+     "sp": "mouse",
+     "clades": [
+      "mouse"
+     ],
+     "P": 0,
+     "E": 2,
+     "flavor": "The claw comes down where it was.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Duck",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "self",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 2
+       },
+       "fx": [
+        {
+         "v": "shield",
+         "val": 2,
+         "next": true,
+         "reposition": 1,
+         "scaled": [
+          "val"
+         ]
+        }
+       ],
+       "txt": "Shield: the next hit on you is 2 less, and you dodge a step from it.",
+       "foeAbility": null
+      },
+      {
+       "key": "E",
+       "n": "Too Small to See",
+       "ethereal": true,
+       "awake": true,
+       "needE": 1,
+       "ap": 1,
+       "el": 1,
+       "elt": "T",
+       "cd": 4,
+       "dur": 0,
+       "tgt": "self",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 0,
+        "E": 2
+       },
+       "fx": [
+        {
+         "v": "hidden",
+         "dur": 3,
+         "canMove": true,
+         "scaled": [
+          "dur"
+         ]
+        },
+        {
+         "v": "shield",
+         "val": 2,
+         "next": true
+        }
+       ],
+       "txt": "Hidden 3 even if you move, and Shield: the next hit on you is 2 less.",
+       "foeAbility": {
+        "n": "Too Small to See",
+        "hy": true,
+        "kind": "veil"
+       }
+      }
+     ]
+    },
+    {
+     "id": "hum_pattern",
+     "name": "Pattern Recognition",
+     "el": "S",
+     "sig": 0,
+     "sp": "human",
+     "clades": [
+      "human",
+      "mandrill",
+      "raven",
+      "parrot"
+     ],
+     "P": 0,
+     "E": 0,
+     "flavor": "Find the seam in the system.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Spot",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "self",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 0
+       },
+       "fx": [
+        {
+         "v": "reveal",
+         "radius": 1,
+         "dur": 1,
+         "scaled": [
+          "radius"
+         ]
+        },
+        {
+         "v": "empower",
+         "val": 1,
+         "uses": 1,
+         "dur": 1
+        }
+       ],
+       "txt": "Reveal everything within 1 (breaks Hidden, finds hidden objectives); your next strike this turn deals +1.",
+       "foeAbility": null
+      },
+      {
+       "key": "E",
+       "n": "Weak Point",
+       "ethereal": true,
+       "awake": false,
+       "needE": 1,
+       "ap": 0,
+       "el": 1,
+       "elt": "S",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "foe_any",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "mark",
+         "n": 1,
+         "pierce": true,
+         "scaled": [
+          "n"
+         ]
+        }
+       ],
+       "txt": "Expose a foe: the next hit on it ignores Shield and deals +1.",
+       "foeAbility": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mycel",
+   "name": "Karenth",
+   "title": "the Network",
+   "role": "Support",
+   "species": [
+    "human",
+    "axolotl",
+    "koi"
+   ],
+   "hp": 26,
+   "upUnspent": 0,
+   "awakenChangedUp": false,
+   "instincts": [
+    {
+     "clade": "axolotl",
+     "name": "Regrowth",
+     "hook": "autoRevive",
+     "val": 3,
+     "txt": "Once a mission, when you would go down, you rise with 3 hp instead."
+    },
+    {
+     "clade": "koi",
+     "name": "Lucky Scales",
+     "hook": "missionStart",
+     "val": {
+      "bank": "O"
+     },
+     "txt": "You start each mission with 1 Omni already banked."
+    }
+   ],
+   "diceSet": [
+    "T",
+    "C",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain"
+   ],
+   "cards": [
+    {
+     "id": "axo_regen",
+     "name": "Regeneration",
+     "el": "T",
+     "sig": 2,
+     "sp": "axolotl",
+     "clades": [
+      "axolotl",
+      "newt",
+      "snail",
+      "jellyfish"
+     ],
+     "P": 1,
+     "E": 1,
+     "flavor": "Regrows limbs, organs, parts of its brain.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Knit",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "self",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 1,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "heal",
+         "n": 3,
+         "scaled": [
+          "n"
+         ]
+        }
+       ],
+       "txt": "Knit a wound: heal 3.",
+       "foeAbility": {
+        "n": "Knit",
+        "hy": true,
+        "kind": "mend",
+        "heal": 3
+       }
+      },
+      {
+       "key": "E",
+       "n": "Regrow",
+       "ethereal": true,
+       "awake": true,
+       "needE": 1,
+       "ap": 0,
+       "el": 1,
+       "elt": "T",
+       "cd": 4,
+       "dur": 3,
+       "tgt": "self",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 1,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "engine",
+         "kind": "regen",
+         "val": 3,
+         "cleanse": false,
+         "scaled": [
+          "val",
+          "cleanse"
+         ]
+        }
+       ],
+       "txt": "Engine for 3 rounds: regenerate 3 each turn.",
+       "foeAbility": null
+      }
+     ]
+    },
+    {
+     "id": "axo_tail",
+     "name": "Powerful Tail",
+     "el": "M",
+     "sig": 0,
+     "sp": "axolotl",
+     "clades": [
+      "axolotl"
+     ],
+     "P": 1,
+     "E": 0,
+     "flavor": "Knock back everything in a line.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Lunge",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "foe_r2",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 1,
+        "E": 0
+       },
+       "fx": [
+        {
+         "v": "move",
+         "n": 1,
+         "toward": true,
+         "free": true
+        },
+        {
+         "v": "strike",
+         "kind": "melee",
+         "dmg": 3,
+         "scaled": [
+          "dmg"
+         ]
+        },
+        {
+         "v": "force",
+         "kind": "push",
+         "n": 1
+        }
+       ],
+       "txt": "Lunge 1 toward a foe, melee 3, and shove it 1.",
+       "foeAbility": {
+        "n": "Lunge",
+        "hy": true,
+        "kind": "melee",
+        "dmg": 3,
+        "push": 1
+       }
+      },
+      {
+       "key": "E",
+       "n": "Momentum Wave",
+       "ethereal": true,
+       "awake": false,
+       "needE": 1,
+       "ap": 0,
+       "el": 1,
+       "elt": "M",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "self",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 1,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "strike",
+         "kind": "area",
+         "dmg": 3,
+         "scaled": [
+          "dmg"
+         ]
+        },
+        {
+         "v": "force",
+         "kind": "push",
+         "n": 1,
+         "area": true,
+         "scaled": [
+          "n"
+         ]
+        }
+       ],
+       "txt": "A wave of thrust: every adjacent foe takes 3 and is knocked back 1.",
+       "foeAbility": {
+        "n": "Momentum Wave",
+        "hy": true,
+        "kind": "area",
+        "dmg": 3,
+        "push": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "koi_calm",
+     "name": "Pond Calm",
+     "el": "T",
+     "sig": 0,
+     "sp": "koi",
+     "clades": [
+      "koi"
+     ],
+     "P": 1,
+     "E": 0,
+     "flavor": "Watching koi is the point of the pond.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Still Water",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "party",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 1,
+        "E": 0
+       },
+       "fx": [
+        {
+         "v": "heal",
+         "n": 1,
+         "party": true,
+         "scaled": [
+          "n"
+         ]
+        },
+        {
+         "v": "reroll",
+         "n": 1
+        }
+       ],
+       "txt": "Still the water: all heroes heal 1, and reroll 1 banked die.",
+       "foeAbility": {
+        "n": "Still Water",
+        "hy": true,
+        "kind": "mend",
+        "heal": 1
+       }
+      },
+      {
+       "key": "E",
+       "n": "Garden Pond",
+       "ethereal": true,
+       "awake": false,
+       "needE": 1,
+       "ap": 0,
+       "el": 1,
+       "elt": "T",
+       "cd": 4,
+       "dur": 0,
+       "tgt": "party",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 1,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "engine",
+         "kind": "regen",
+         "val": 1,
+         "dur": 2,
+         "party": true,
+         "scaled": [
+          "dur"
+         ]
+        },
+        {
+         "v": "cleanse",
+         "party": true
+        }
+       ],
+       "txt": "All heroes shake off Anchored and Weakened and heal 1 at the start of each turn for 2 rounds.",
+       "foeAbility": null
+      }
+     ]
+    },
+    {
+     "id": "koi_gold",
+     "name": "Gold Gleam",
+     "el": "C",
+     "sig": 0,
+     "sp": "koi",
+     "clades": [
+      "koi"
+     ],
+     "P": 0,
+     "E": 2,
+     "flavor": "Gold for luck, and it is lucky.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Gleam",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "party",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 2
+       },
+       "fx": [
+        {
+         "v": "empower",
+         "val": 1,
+         "uses": 1,
+         "dur": 2,
+         "target": "ally",
+         "scaled": [
+          "val"
+         ]
+        },
+        {
+         "v": "shield",
+         "val": 1,
+         "dur": 1,
+         "party": true
+        }
+       ],
+       "txt": "Catch the light: an ally's next hit deals +1, and all heroes hold Shield 1 this round.",
+       "foeAbility": {
+        "n": "Gleam",
+        "hy": true,
+        "kind": "ward",
+        "ward": 1
+       }
+      },
+      {
+       "key": "E",
+       "n": "Lucky Fish",
+       "ethereal": true,
+       "awake": true,
+       "needE": 1,
+       "ap": 0,
+       "el": 1,
+       "elt": "C",
+       "cd": 4,
+       "dur": 0,
+       "tgt": "party",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 2
+       },
+       "fx": [
+        {
+         "v": "engine",
+         "kind": "ap",
+         "val": 1,
+         "dur": 1,
+         "target": "ally"
+        },
+        {
+         "v": "reroll",
+         "n": 2,
+         "scaled": [
+          "n"
+         ]
+        },
+        {
+         "v": "empower",
+         "val": 1,
+         "uses": 1,
+         "dur": 2,
+         "party": true
+        }
+       ],
+       "txt": "For luck: an ally gains 1 AP next turn, you reroll up to 2 banked dice, and all heroes' next hit deals +1.",
+       "foeAbility": null
+      }
+     ]
+    },
+    {
+     "id": "hum_coop",
+     "name": "Cooperative Instinct",
+     "el": "C",
+     "sig": 0,
+     "sp": "human",
+     "clades": [
+      "human",
+      "lemur",
+      "mandrill"
+     ],
+     "P": 0,
+     "E": 0,
+     "flavor": "Act as one coordinated unit.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Assist",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "ally",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 0
+       },
+       "fx": [
+        {
+         "v": "empower",
+         "val": 2,
+         "uses": 1,
+         "target": "ally",
+         "scaled": [
+          "val"
+         ]
+        }
+       ],
+       "txt": "An ally's next strike deals +2.",
+       "foeAbility": null
+      },
+      {
+       "key": "E",
+       "n": "Unity",
+       "ethereal": true,
+       "awake": false,
+       "needE": 1,
+       "ap": 0,
+       "el": 1,
+       "elt": "C",
+       "cd": 4,
+       "dur": 0,
+       "tgt": "ally",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "mint",
+         "face": "AP",
+         "n": 1,
+         "target": "ally",
+         "scaled": [
+          "n"
+         ]
+        }
+       ],
+       "txt": "Pool your effort: an ally mints 1 temporary AP this turn.",
+       "foeAbility": null
+      }
+     ]
+    },
+    {
+     "id": "hum_lang",
+     "name": "Language",
+     "el": "C",
+     "sig": 1,
+     "sp": "human",
+     "clades": [
+      "human"
+     ],
+     "P": 0,
+     "E": 0,
+     "flavor": "Words that turn a crowd into a single organism.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Call",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "ally_move",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 0,
+        "E": 0
+       },
+       "fx": [
+        {
+         "v": "guide",
+         "n": 1,
+         "scaled": [
+          "n"
+         ]
+        }
+       ],
+       "txt": "Call an ally: Guide them 1, to a space you choose, now.",
+       "foeAbility": null
+      },
+      {
+       "key": "E",
+       "n": "Rally",
+       "ethereal": true,
+       "awake": false,
+       "needE": 1,
+       "ap": 0,
+       "el": 1,
+       "elt": "C",
+       "cd": 3,
+       "dur": 2,
+       "tgt": "party",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "empower",
+         "val": 1,
+         "uses": 99,
+         "party": true,
+         "dur": 2,
+         "scaled": [
+          "val"
+         ]
+        },
+        {
+         "v": "weaken",
+         "val": 1,
+         "dur": 1,
+         "area": "adj"
+        }
+       ],
+       "txt": "Party strikes +1 for 2 turns; foes adjacent to you are Weakened 1.",
+       "foeAbility": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kess",
+   "name": "Slingshot",
+   "title": "the Catapult",
+   "role": "Burst",
+   "species": [
+    "human",
+    "flamingo",
+    "mantis_shrimp"
+   ],
+   "hp": 26,
+   "upUnspent": 0,
+   "awakenChangedUp": false,
+   "instincts": [
+    {
+     "clade": "flamingo",
+     "name": "Caustic Feet",
+     "hook": "hazardSoft",
+     "val": 1,
+     "txt": "Hazards deal 1 less to you."
+    },
+    {
+     "clade": "mantis_shrimp",
+     "name": "Smasher",
+     "hook": "weapon",
+     "val": {
+      "reach": "melee",
+      "n": 1
+     },
+     "txt": "Your melee strikes deal 1 more."
+    }
+   ],
+   "diceSet": [
+    "M",
+    "T",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain",
+    "plain"
+   ],
+   "cards": [
+    {
+     "id": "msh_punch",
+     "name": "Smasher Punch",
+     "el": "M",
+     "sig": 2,
+     "sp": "mantis_shrimp",
+     "clades": [
+      "mantis_shrimp"
+     ],
+     "P": 1,
+     "E": 2,
+     "flavor": "Two strikes from one punch: the club, then the bubble.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Punch",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 2,
+       "dur": 0,
+       "tgt": "foe_melee",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 1,
+        "E": 2
+       },
+       "fx": [
+        {
+         "v": "strike",
+         "kind": "melee",
+         "dmg": 4,
+         "scaled": [
+          "dmg"
+         ]
+        }
+       ],
+       "txt": "Club it faster than a bullet: melee 4.",
+       "foeAbility": {
+        "n": "Punch",
+        "hy": true,
+        "kind": "melee",
+        "dmg": 4
+       }
+      },
+      {
+       "key": "E",
+       "n": "Cavitation",
+       "ethereal": true,
+       "awake": true,
+       "needE": 1,
+       "ap": 1,
+       "el": 1,
+       "elt": "M",
+       "cd": 4,
+       "dur": 0,
+       "tgt": "foe_melee",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 1,
+        "E": 2
+       },
+       "fx": [
+        {
+         "v": "strike",
+         "kind": "melee",
+         "dmg": 5,
+         "scaled": [
+          "dmg"
+         ]
+        },
+        {
+         "v": "strike",
+         "kind": "melee",
+         "dmg": 5,
+         "ifAir": "T",
+         "scaled": [
+          "dmg"
+         ]
+        },
+        {
+         "v": "strike",
+         "kind": "area",
+         "dmg": 2,
+         "scaled": [
+          "dmg"
+         ]
+        }
+       ],
+       "txt": "Punch so fast the water boils: melee 5, then the shock hits every foe beside you for 2. Draws on Time in the air: the punch lands twice.",
+       "foeAbility": {
+        "n": "Cavitation",
+        "hy": true,
+        "kind": "melee",
+        "dmg": 5
+       }
+      }
+     ]
+    },
+    {
+     "id": "msh_spear",
+     "name": "Spearer Arms",
+     "el": "S",
+     "sig": 0,
+     "sp": "mantis_shrimp",
+     "clades": [
+      "mantis_shrimp"
+     ],
+     "P": 1,
+     "E": 0,
+     "flavor": "Some of its kind smash. Others stab.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Spear",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "foe_r2",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 1,
+        "E": 0
+       },
+       "fx": [
+        {
+         "v": "strike",
+         "kind": "los",
+         "dmg": 2,
+         "scaled": [
+          "dmg"
+         ]
+        }
+       ],
+       "txt": "Shoot out a barbed arm at a foe within 2 for 2.",
+       "foeAbility": {
+        "n": "Spear",
+        "hy": true,
+        "kind": "los",
+        "dmg": 2
+       }
+      },
+      {
+       "key": "E",
+       "n": "Ambush Spear",
+       "ethereal": true,
+       "awake": false,
+       "needE": 1,
+       "ap": 1,
+       "el": 1,
+       "elt": "S",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "foe_r2",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 1,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "strike",
+         "kind": "los",
+         "dmg": 3,
+         "revealTarget": true,
+         "scaled": [
+          "dmg"
+         ]
+        },
+        {
+         "v": "force",
+         "kind": "pull",
+         "n": 1
+        }
+       ],
+       "txt": "From the burrow, spear a foe within 2 for 3, hidden or not, and drag it 1 toward you.",
+       "foeAbility": {
+        "n": "Ambush Spear",
+        "hy": true,
+        "kind": "los",
+        "dmg": 3,
+        "pull": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "msh_colours",
+     "name": "Sixteen Colours",
+     "el": "C",
+     "sig": 0,
+     "sp": "mantis_shrimp",
+     "clades": [
+      "mantis_shrimp"
+     ],
+     "P": 0,
+     "E": 0,
+     "flavor": "Sixteen kinds of colour cell. We have three.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "See It",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "self",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 0
+       },
+       "fx": [
+        {
+         "v": "reveal",
+         "radius": 2,
+         "dur": 1,
+         "scaled": [
+          "radius"
+         ]
+        },
+        {
+         "v": "mark",
+         "nearest": true
+        }
+       ],
+       "txt": "See in colours no one else can: see within 2, and Mark the nearest foe (the next hit on it deals +2).",
+       "foeAbility": null
+      },
+      {
+       "key": "E",
+       "n": "Weak Spot",
+       "ethereal": true,
+       "awake": false,
+       "needE": 1,
+       "ap": 1,
+       "el": 1,
+       "elt": "C",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "foe_any",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "reveal",
+         "target": true,
+         "dur": 2
+        },
+        {
+         "v": "mark",
+         "n": 2,
+         "pierce": true,
+         "scaled": [
+          "n"
+         ]
+        }
+       ],
+       "txt": "Find the flaw: Revealed for 2 rounds, and the next hit on it ignores Shield and deals +2.",
+       "foeAbility": null
+      }
+     ]
+    },
+    {
+     "id": "fla_salt",
+     "name": "Salt Flats",
+     "el": "T",
+     "sig": 0,
+     "sp": "flamingo",
+     "clades": [
+      "flamingo"
+     ],
+     "P": 0,
+     "E": 1,
+     "flavor": "It lives where the water would strip your skin.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Salt Feet",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "self",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "hazardImmune",
+         "dur": 2
+        },
+        {
+         "v": "shield",
+         "val": 1,
+         "dur": 1,
+         "scaled": [
+          "val"
+         ]
+        }
+       ],
+       "txt": "Ignore hazards for 2 rounds, and hold Shield 1 this round.",
+       "foeAbility": {
+        "n": "Salt Feet",
+        "hy": true,
+        "kind": "ward",
+        "ward": 1
+       }
+      },
+      {
+       "key": "E",
+       "n": "Caustic Lake",
+       "ethereal": true,
+       "awake": true,
+       "needE": 1,
+       "ap": 1,
+       "el": 1,
+       "elt": "T",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "node_r2",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "wound",
+         "n": 2,
+         "kind": "salt",
+         "area": "nodeArea",
+         "scaled": [
+          "n"
+         ]
+        },
+        {
+         "v": "hazardImmune",
+         "dur": 1,
+         "party": true
+        }
+       ],
+       "txt": "Stir the bitter lake at a node within 2: every foe on or beside it is Wounded 2; all heroes ignore hazards this round.",
+       "foeAbility": null
+      }
+     ]
+    },
+    {
+     "id": "fla_march",
+     "name": "Flock March",
+     "el": "S",
+     "sig": 0,
+     "sp": "flamingo",
+     "clades": [
+      "flamingo"
+     ],
+     "P": 1,
+     "E": 0,
+     "flavor": "Heads turning together, a thousand at once.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "March",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "node_move",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 1,
+        "E": 0
+       },
+       "fx": [
+        {
+         "v": "move",
+         "n": 2,
+         "scaled": [
+          "n"
+         ]
+        },
+        {
+         "v": "shield",
+         "val": 1,
+         "dur": 1,
+         "party": true,
+         "allyRange": 1,
+         "scaled": [
+          "val"
+         ]
+        }
+       ],
+       "txt": "March 2; you and every ally beside you hold Shield 1 this round.",
+       "foeAbility": null
+      },
+      {
+       "key": "E",
+       "n": "Massed March",
+       "ethereal": true,
+       "awake": false,
+       "needE": 1,
+       "ap": 1,
+       "el": 1,
+       "elt": "S",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "party",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 1,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "shield",
+         "val": 2,
+         "dur": 1,
+         "party": true,
+         "scaled": [
+          "val"
+         ]
+        },
+        {
+         "v": "empower",
+         "val": 1,
+         "uses": 1,
+         "dur": 2,
+         "party": true
+        },
+        {
+         "v": "force",
+         "kind": "push",
+         "n": 1,
+         "area": true,
+         "radius": 1
+        }
+       ],
+       "txt": "All heroes hold Shield 2 this round and deal +1 on their next hit; every foe beside you falls back 1.",
+       "foeAbility": {
+        "n": "Massed March",
+        "hy": true,
+        "kind": "ward",
+        "ward": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "hum_throw",
+     "name": "Throwing Arm",
+     "el": "M",
+     "sig": 0,
+     "sp": "human",
+     "clades": [
+      "human"
+     ],
+     "P": 0,
+     "E": 0,
+     "flavor": "The one ranged attack no other species does naturally.",
+     "faces": [
+      {
+       "key": "P",
+       "n": "Hurl",
+       "ethereal": false,
+       "awake": true,
+       "needE": 0,
+       "ap": 1,
+       "el": 0,
+       "elt": null,
+       "cd": 1,
+       "dur": 0,
+       "tgt": "foe_los",
+       "burn": false,
+       "dusk": false,
+       "mounted": true,
+       "resolvedAt": {
+        "P": 0,
+        "E": 0
+       },
+       "fx": [
+        {
+         "v": "strike",
+         "kind": "los",
+         "dmg": 2,
+         "scaled": [
+          "dmg"
+         ]
+        }
+       ],
+       "txt": "Zone strike for 2.",
+       "foeAbility": {
+        "n": "Hurl",
+        "hy": true,
+        "kind": "los",
+        "dmg": 2
+       }
+      },
+      {
+       "key": "E",
+       "n": "Heavy Throw",
+       "ethereal": true,
+       "awake": false,
+       "needE": 1,
+       "ap": 0,
+       "el": 2,
+       "elt": "M",
+       "cd": 3,
+       "dur": 0,
+       "tgt": "ally_throw",
+       "burn": false,
+       "dusk": false,
+       "mounted": false,
+       "resolvedAt": {
+        "P": 0,
+        "E": 1
+       },
+       "fx": [
+        {
+         "v": "throw",
+         "reach": 3,
+         "height": true,
+         "scaled": [
+          "reach"
+         ]
+        }
+       ],
+       "txt": "Throw your ally from beside you onto a free space within 3 of you, ledges included.",
+       "foeAbility": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

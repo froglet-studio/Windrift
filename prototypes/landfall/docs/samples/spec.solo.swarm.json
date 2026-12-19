@@ -1,0 +1,408 @@
+{
+ "archetype": "swarm",
+ "tier": 1,
+ "row": 0,
+ "stop": 2,
+ "seed": 3582056833,
+ "scale": {
+  "size": 0,
+  "power": 10,
+  "over": 0,
+  "under": 10,
+  "hp": 60,
+  "foes": 0,
+  "fewer": 2,
+  "need": -1,
+  "swarm": -1,
+  "clock": 1
+ },
+ "spec": {
+  "board": {
+   "nodes": {
+    "1": {
+     "id": 1,
+     "x": 0,
+     "y": 0.6,
+     "zones": [
+      "A"
+     ],
+     "height": false,
+     "spawn": false,
+     "hazard": false,
+     "objective": null,
+     "start": false,
+     "label": "A1"
+    },
+    "2": {
+     "id": 2,
+     "x": 1.2,
+     "y": 0,
+     "zones": [
+      "B"
+     ],
+     "height": false,
+     "spawn": false,
+     "hazard": false,
+     "objective": null,
+     "start": false,
+     "label": "B1"
+    },
+    "3": {
+     "id": 3,
+     "x": 2.5,
+     "y": -0.1,
+     "zones": [
+      "B"
+     ],
+     "height": false,
+     "spawn": false,
+     "hazard": false,
+     "objective": null,
+     "start": false,
+     "label": "C1"
+    },
+    "4": {
+     "id": 4,
+     "x": 3.8,
+     "y": 0,
+     "zones": [
+      "B"
+     ],
+     "height": false,
+     "spawn": true,
+     "hazard": false,
+     "objective": null,
+     "start": false,
+     "label": "D1"
+    },
+    "5": {
+     "id": 5,
+     "x": 5,
+     "y": 0.6,
+     "zones": [
+      "E"
+     ],
+     "height": false,
+     "spawn": false,
+     "hazard": false,
+     "objective": null,
+     "start": false,
+     "label": "E1"
+    },
+    "6": {
+     "id": 6,
+     "x": -0.5,
+     "y": 1.5,
+     "zones": [
+      "A"
+     ],
+     "height": false,
+     "spawn": false,
+     "hazard": false,
+     "objective": null,
+     "start": false,
+     "label": "A2"
+    },
+    "7": {
+     "id": 7,
+     "x": 1.4,
+     "y": 1.5,
+     "zones": [
+      "D"
+     ],
+     "height": false,
+     "spawn": false,
+     "hazard": false,
+     "objective": null,
+     "start": false,
+     "label": "B2"
+    },
+    "8": {
+     "id": 8,
+     "x": 2.5,
+     "y": 1.5,
+     "zones": [
+      "D"
+     ],
+     "height": false,
+     "spawn": false,
+     "hazard": false,
+     "objective": {
+      "kind": "beacon"
+     },
+     "start": false,
+     "label": "C2"
+    },
+    "9": {
+     "id": 9,
+     "x": 3.6,
+     "y": 1.5,
+     "zones": [
+      "D"
+     ],
+     "height": false,
+     "spawn": false,
+     "hazard": false,
+     "objective": null,
+     "start": false,
+     "label": "D2"
+    },
+    "10": {
+     "id": 10,
+     "x": 5.5,
+     "y": 1.5,
+     "zones": [
+      "E"
+     ],
+     "height": false,
+     "spawn": false,
+     "hazard": false,
+     "objective": null,
+     "start": false,
+     "label": "E2"
+    },
+    "11": {
+     "id": 11,
+     "x": 0,
+     "y": 2.4,
+     "zones": [
+      "A"
+     ],
+     "height": false,
+     "spawn": false,
+     "hazard": false,
+     "objective": null,
+     "start": false,
+     "label": "A3"
+    },
+    "12": {
+     "id": 12,
+     "x": 1.2,
+     "y": 3,
+     "zones": [
+      "C"
+     ],
+     "height": false,
+     "spawn": false,
+     "hazard": false,
+     "objective": null,
+     "start": false,
+     "label": "B3"
+    },
+    "13": {
+     "id": 13,
+     "x": 2.5,
+     "y": 3.1,
+     "zones": [
+      "C"
+     ],
+     "height": false,
+     "spawn": false,
+     "hazard": false,
+     "objective": null,
+     "start": false,
+     "label": "C3"
+    },
+    "14": {
+     "id": 14,
+     "x": 3.8,
+     "y": 3,
+     "zones": [
+      "C"
+     ],
+     "height": false,
+     "spawn": true,
+     "hazard": false,
+     "objective": null,
+     "start": false,
+     "label": "D3"
+    },
+    "15": {
+     "id": 15,
+     "x": 5,
+     "y": 2.4,
+     "zones": [
+      "E"
+     ],
+     "height": false,
+     "spawn": false,
+     "hazard": false,
+     "objective": null,
+     "start": false,
+     "label": "E3"
+    },
+    "16": {
+     "id": 16,
+     "x": 5.95,
+     "y": 0.65,
+     "zones": [
+      "E"
+     ],
+     "height": true,
+     "spawn": false,
+     "hazard": false,
+     "objective": null,
+     "start": false,
+     "label": "X1"
+    }
+   },
+   "edges": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     10,
+     15
+    ],
+    [
+     15,
+     14
+    ],
+    [
+     14,
+     13
+    ],
+    [
+     13,
+     12
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     11,
+     6
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "climb": [
+    [
+     5,
+     16
+    ],
+    [
+     10,
+     16
+    ]
+   ],
+   "at": {
+    "0,0": 1,
+    "1,0": 2,
+    "2,0": 3,
+    "3,0": 4,
+    "4,0": 5,
+    "0,1": 6,
+    "1,1": 7,
+    "2,1": 8,
+    "3,1": 9,
+    "4,1": 10,
+    "0,2": 11,
+    "1,2": 12,
+    "2,2": 13,
+    "3,2": 14,
+    "4,2": 15
+   },
+   "cols": 4,
+   "rows": 3,
+   "nextId": 17,
+   "page": "lagoon"
+  },
+  "starts": [
+   6,
+   7
+  ],
+  "enemies": [
+   {
+    "type": "biter",
+    "node": 9
+   }
+  ],
+  "objective": {
+   "kind": "hold",
+   "node": 8,
+   "need": 6,
+   "held": 0,
+   "text": "Hold the beacon 6 rounds (a hero on or adjacent at round end)"
+  },
+  "clock": {
+   "value": 10,
+   "label": "Rounds left",
+   "onZero": "lose"
+  },
+  "spawns": [
+   {
+    "nodes": [
+     4,
+     14
+    ],
+    "every": 1,
+    "pool": [
+     "biter",
+     "biter",
+     "stinger"
+    ],
+    "startRound": 2,
+    "max": 2
+   }
+  ],
+  "bonus": [
+   {
+    "id": "nolow",
+    "text": "No hero drops below 50%"
+   },
+   {
+    "id": "kills",
+    "text": "Destroy 6 foes",
+    "kills": 6
+   }
+  ],
+  "foeHp": 60,
+  "foeLv": -1,
+  "page": "lagoon",
+  "place": {
+   "gravity": "light",
+   "g": 0.2,
+   "weather": "calm",
+   "wind": 0
+  },
+  "title": "The Thinning Swarm",
+  "blurb": "A swarm pours from the spawn-nodes. Hold the beacon long enough for the Terminal to log the way through."
+ }
+}

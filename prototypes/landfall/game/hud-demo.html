@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Landfall HUD demo</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* A dev page: the HUD over a plain drawing of the mission, with no 3D view, no input layer and no app shell.
+     hud-demo.html?a=swarm&squad=trio&state=armed   (the full list is in docs/hud.md and at the foot of this file) */
+  html, body { height: 100%; margin: 0; overflow: hidden; background: #050a14; }
+  #demo-back { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #lf-mission-root { position: fixed; inset: 0; }
+  #demo-fail { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; color: #e3eaf4; font: 16px/1.5 'Segoe UI', system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<canvas id="demo-back" aria-hidden="true"></canvas>
+<div id="lf-mission-root"><div id="lf-hud-root" style="position:absolute;inset:0;pointer-events:none"></div></div>
+
+<!-- the engine, the land and whichever sim files are written; one that is missing is skipped -->
+<script src="tumult-engine.js" onerror="void 0"></script>
+<script src="tumult-ui-data.js" onerror="void 0"></script>
+<script src="land.js" onerror="void 0"></script>
+<script src="lf-core.js" onerror="void 0"></script>
+<script src="lf-site.js" onerror="void 0"></script>
+<script src="lf-play.js" onerror="void 0"></script>
+<script src="lf-verbs.js" onerror="void 0"></script>
+<script src="lf-foes.js" onerror="void 0"></script>
+<script src="lf-objectives.js" onerror="void 0"></script>
+<script src="lf-vehicles.js" onerror="void 0"></script>
+<script src="lf-shaper.js" onerror="void 0"></script>
+<script src="lf-bot.js" onerror="void 0"></script>
+<script src="lf-run.js" onerror="void 0"></script>
+<script src="lf-hud.js"></script>
+<script>
+(function () {
+  'use strict';
+  const q = new URLSearchParams(location.search);
+  const state = q.get('state') || 'fresh';
+  const arche = q.get('a') || (/^(ride|prompt|working|wreck)$/.test(state) ? 'crossing' : 'swarm');
+  const tier = +(q.get('tier') || 2);
+  const seed = +(q.get('seed') || 7);
+  const SQUADS = { solo: ['cavitt'], duo: ['cavitt', 'ossa'], trio: ['cavitt', 'marish', 'ossa'] };
+  const squad = SQUADS[q.get('squad') || 'trio'] || (q.get('squad') || '').split(',').filter(Boolean);
+  const live = q.get('live') === '1';
+  const wantFoes = +(q.get('foes') || (state === 'busy' ? 12 : 0));
+  const fail = (text) => {
+    const d = document.createElement('div');
+    d.id = 'demo-fail';
+    d.textContent = text;
+    document.body.appendChild(d);
+    window.__hud = { ready: true, failed: text };
+  };
+  const LF = window.LF;
+  const T = window.T;
+  if (!T || !LF || !LF.Run || !LF.Hud) return fail('The demo needs tumult-engine.js, lf-run.js and lf-hud.js beside it.');
+
+  /* The shell's part, stood in: preferences and a store that forgets, so every visit starts the same. */
+  const mem = {};
+  const notes = [];
+  LF.App = {
+    prefs: { hints: q.get('hints') === '1' || state === 'hints' },
+    store: { get: (k) => (k in mem ? mem[k] : null), set: (k, v) => ((mem[k] = String(v)), true) },
+    run: null,
+    go: (name) => LF.Hud.say('The demo page has no ' + name + ' screen.', 'dim'),
+    missionDone: () => notes.push('done'),
+    quitMission: () => notes.push('quit'),
+  };
+
+  /* ── the mission ── */
+  let m;
+  try {
+    const sk = LF.Run.skirmish(arche, tier, squad, seed);
+    LF.App.run = sk.run;
+    m = LF.Run.beginMission(sk.run);
+  } catch (e) {
+    return fail('No mission: ' + e.message);
+  }
+  if (!m.lf) standIn(m);
+
+  /** Without lf-core.js the engine's mission has no land: give every unit a fixed place, so the HUD has a world. */
+  function standIn(m) {
+    m.lf = { v: 1, tick: 0, beatTicks: 180, bt: 0, planted: false, site: { seed, cx: 0.5, cz: 0.5, pads: {}, props: [], fence: { x0: 0.2, z0: 0.3, x1: 0.8, z1: 0.7 } }, casts: [], zones: [], flags: {}, warn: ['demo: no sim'] };
+    const ring = (list, r, from) =>
+      list.forEach((u, i) => {
+        const a = from + (i / Math.max(1, list.length)) * Math.PI * 2;
+        u.lf = { x: 0.5 + Math.cos(a) * r, z: 0.5 + Math.sin(a) * r * 0.6, y: 0, yaw: 0, vx: 0, vz: 0, act: null, r: 0.006, h: 0.018, airY: 0 };
+      });
+    ring(m.heroes, 0.05, Math.PI);
+    ring(m.enemies, 0.2, 0.4);
+    (m.vehicles || []).forEach((v, i) => (v.lf = { x: 0.42 + i * 0.05, z: 0.44, y: 0, yaw: 0, speed: 0 }));
+  }
+
+  /* ── the seam, stood in: LF.Mission as lf-main.js builds it, over a flat drawing ── */
+  const ui = { flown: m.heroes[0].uid, armed: null, cursor: { ok: false, x: 0, y: 0, z: 0, sx: null, sy: null }, aim: null, focus: false, paused: false, speed: 1, basics: false };
+  const queue = [];
+  const back = document.getElementById('demo-back');
+  const ctx = back.getContext('2d');
+  const cam = { x: 0.5, z: 0.5, y: 0, k: 1500, W: 0, H: 0 };
+  const flown = () => m.heroes.find((h) => h.uid === ui.flown) || m.heroes[0];
+  function aimCam() {
+    cam.W = window.innerWidth;
+    cam.H = window.innerHeight;
+    const f = m.lf.site.fence || { x0: 0.2, z0: 0.3, x1: 0.8, z1: 0.7 };
+    const h = flown();
+    if (q.get('cam') === 'fit' || state === 'busy') {
+      cam.x = (f.x0 + f.x1) / 2;
+      cam.z = (f.z0 + f.z1) / 2;
+      cam.k = Math.min(cam.W / (f.x1 - f.x0), (cam.H * 0.5) / (f.z1 - f.z0)) * 0.92;
+    } else {
+      // near the flown pilot, as the game's own camera is
+      cam.k = +(q.get('zoom') || (cam.W >= 700 ? 1700 : 1150));
+      cam.x = h.lf.x + (cam.W >= 700 ? 0.12 : 0.04);
+      cam.z = h.lf.z;
+    }
+    cam.y = h.lf.y;
+  }
+  const project = (x, y, z) => ({ x: cam.W / 2 + (x - cam.x) * cam.k, y: cam.H * 0.47 - (z - cam.z) * cam.k * 0.62 - (y - cam.y) * cam.k * 0.8, behind: false });
+  const unproject = (sx, sy) => ({ x: cam.x + (sx - cam.W / 2) / cam.k, z: cam.z - (sy - cam.H * 0.47) / (cam.k * 0.62) });
+  const blank = (a) => ({ kind: a.kind, card: a.card || null, face: a.face || null, key: a.key || null, gear: a.gear == null ? null : a.gear, i: a.i | 0, cast: a.cast || null });
+  function refreshAim() {
+    ui.aim = null;
+    if (!ui.armed || !ui.cursor.ok || typeof LF.aim !== 'function') return;
+    try {
+      const a = ui.armed;
+      // the command the click would send, as lf-main.js names it
+      const what = a.kind === 'face' ? { t: 'face', card: a.card, face: a.face || 'P' } : a.kind === 'basic' ? { t: 'basic', key: a.key } : a.kind === 'gear' ? { t: 'gear', gear: a.gear, i: a.i | 0 } : a.kind === 'vcard' ? { t: 'vcard', i: a.i | 0 } : null;
+      ui.aim = what ? LF.aim(m, ui.flown, what, { x: ui.cursor.x, z: ui.cursor.z, y: ui.cursor.y }) : null;
+    } catch (e) {
+      ui.aim = null;
+    }
+  }
+  function sendNow(cmd) {
+    if (typeof LF.step !== 'function') return LF.Hud.events([{ t: 'no', uid: cmd.uid, why: 'the demo has no sim to send this to', local: true }]);
+    if (live) return queue.push(cmd);
+    // a still page: one tick carries the command, so a click shows what it does
+    try {
+      LF.step(m, [cmd]);
+      LF.Hud.events(LF.rt(m).ev.slice());
+    } catch (e) {
+      LF.Hud.say('Sim: ' + e.message, 'bad');
+    }
+  }
+  LF.Mission = {
+    m,
+    ui,
+    arm(a) {
+      ui.armed = blank(a);
+      refreshAim();
+    },
+    disarm() {
+      ui.armed = null;
+      ui.aim = null;
+    },
+    flip() {
+      const a = ui.armed;
+      if (!a) return;
+      if (a.kind === 'face') a.face = a.face === 'E' ? 'P' : 'E';
+      else if (a.kind === 'gear') a.i = a.i ? 0 : 1;
+      refreshAim();
+    },
+    send: sendNow,
+    swap(uid) {
+      if (m.heroes.some((h) => h.uid === uid)) ((ui.flown = uid), (ui.armed = null), (ui.aim = null));
+    },
+    pause(on) {
+      ui.paused = on == null ? !ui.paused : !!on;
+    },
+    quit: () => notes.push('quit'),
+    leave: () => notes.push('leave'),
+    project,
+    basics(on) {
+      ui.basics = on == null ? !ui.basics : !!on;
+      if (LF.Hud.basics) LF.Hud.basics(ui.basics);
+    },
+    note: (text) => LF.Hud.events([{ t: 'no', uid: ui.flown, why: text, local: true }]),
+  };
+
+  /* ── the states a picture is wanted of (this page may write to m: it is the test bench, not the game) ── */
+  const h0 = m.heroes[0];
+  const standing = () => m.enemies.filter((e) => e.alive && e.lf);
+  const nearestFoe = (h) => standing().sort((a, b) => Math.hypot(a.lf.x - h.lf.x, a.lf.z - h.lf.z) - Math.hypot(b.lf.x - h.lf.x, b.lf.z - h.lf.z))[0] || null;
+  const moveTo = (u, x, z) => {
+    u.lf.x = x;
+    u.lf.z = z;
+    if (typeof LF.ground === 'function') {
+      try {
+        u.lf.y = LF.ground(m, x, z, u.lf.y);
+      } catch (e) {
+        /* keep the height it had */
+      }
+    }
+  };
+  const cursorAt = (x, y, z) => {
+    aimCam();
+    const p = project(x, y, z);
+    ui.cursor = { ok: true, x, y, z, sx: p.x, sy: p.y };
+  };
+  const foeFace = (h) => {
+    // the first face of the kit that wants a foe: what a player arms first
+    for (const cid of LF.Hud.keyOrder(h)) {
+      const f = T.CARD[cid] && T.CARD[cid].P;
+      if (f && /^foe/.test(f.tgt || '') && !T.CARD[cid].gear) return { kind: 'face', card: cid, face: 'P' };
+    }
+    return { kind: 'face', card: h.cards[0], face: 'P' };
+  };
+  if (wantFoes) {
+    // enough foes for a crowded picture and an honest frame cost: copies of the ones there, spread over the pads
+    const live0 = standing();
+    let uid = Math.max.apply(null, m.heroes.concat(m.enemies, m.vehicles || []).map((u) => u.uid)) + 100;
+    const pads = Object.keys(m.lf.site.pads || {}).map((k) => m.lf.site.pads[k]);
+    for (let i = 0; live0.length && standing().length < wantFoes; i++) {
+      const e = JSON.parse(JSON.stringify(live0[i % live0.length]));
+      e.uid = uid++;
+      const p = pads.length ? pads[(i * 5 + 3) % pads.length] : { x: 0.5, z: 0.5, y: e.lf.y };
+      e.lf.x = p.x + ((i % 3) - 1) * 0.02;
+      e.lf.z = p.z + (((i * 7) % 3) - 1) * 0.02;
+      e.lf.y = p.y != null ? p.y : e.lf.y;
+      m.enemies.push(e);
+    }
+  }
+  const SETUP = {
+    fresh() {},
+    armed() {
+      const foe = nearestFoe(h0);
+      // solo: the foe is beside the pilot, in reach. A squad: it stays where it stands, out of reach.
+      if (foe && m.heroes.length === 1) moveTo(foe, h0.lf.x + 0.03, h0.lf.z + 0.012);
+      ui.armed = blank(foeFace(h0));
+      if (foe) cursorAt(foe.lf.x, foe.lf.y, foe.lf.z);
+      refreshAim();
+    },
+    poor() {
+      h0.held = ['AP'];
+      h0.heldDie = ['plain'];
+    },
+    away() {
+      const kit = LF.Hud.keyOrder(h0);
+      T.commit(h0, kit[0], 0, 2);
+      T.commit(h0, kit[2], 2, 1, 'in effect');
+      T.commit(h0, kit[3], 0, 4);
+      T.mint(h0, 'C', 1);
+    },
+    empty() {
+      h0.pool = 0;
+      h0.held = ['AP', 'O'];
+      h0.heldDie = ['plain', 'eth'];
+    },
+    downed() {
+      const d = m.heroes[1] || h0;
+      d.downed = true;
+      d.hp = 0;
+      if (d !== h0) moveTo(h0, d.lf.x - 0.022, d.lf.z);
+    },
+    ride() {
+      if (!(m.vehicles || []).length) LF.Hud.say('This mission has no pocket vehicle: try ?a=crossing.', 'warn');
+    },
+    prompt() {
+      // on foot beside a pocket vehicle: the prompt to board it
+      const v = (m.vehicles || [])[0];
+      if (!v) return;
+      if (v.driver === h0.uid) v.driver = null;
+      h0.ride = null;
+      moveTo(h0, v.lf.x + 0.03, v.lf.z - 0.012);
+    },
+    working() {
+      // on foot at a prop, part of the way through the work of an Interact (the sim's own h.lf.act)
+      const p = ((m.lf.site && m.lf.site.props) || []).find((x) => x.kind !== 'burrow');
+      if (!p) return;
+      const v = (m.vehicles || []).find((x) => x.uid === h0.ride);
+      if (v && v.driver === h0.uid) v.driver = null;
+      h0.ride = null;
+      moveTo(h0, p.x + 0.012, p.z);
+      h0.lf.act = { k: 'channel', t: 18, n: 45, prop: p.id };
+    },
+    wreck() {
+      // on foot beside a vehicle whose hull is gone: it is named a wreck and cannot be boarded
+      const v = (m.vehicles || [])[0];
+      if (!v) return;
+      if (v.driver === h0.uid) v.driver = null;
+      h0.ride = null;
+      v.hull = 0;
+      moveTo(h0, v.lf.x + 0.03, v.lf.z - 0.012);
+    },
+    paused() {
+      ui.paused = true;
+    },
+    won() {
+      m.over = true;
+      m.won = true;
+      (m.bonus || []).forEach((b, i) => (b.achieved = i === 0));
+      if (m.stats) m.stats.kills = 5;
+      if (m.objective && m.objective.need != null && m.objective.held != null) m.objective.held = m.objective.need;
+      window.setTimeout(() => LF.Hud.end(m, () => notes.push('done')), 0);
+    },
+    lost() {
+      m.over = true;
+      m.lost = true;
+      m.heroes.forEach((h) => ((h.downed = true), (h.hp = 0)));
+      (m.bonus || []).forEach((b) => (b.achieved = false));
+      window.setTimeout(() => LF.Hud.end(m, () => notes.push('done')), 0);
+    },
+    planted() {
+      const to = Math.round(m.lf.beatTicks * 0.72);
+      if (typeof LF.step === 'function') while (m.lf.bt < to && !m.over) LF.step(m, []);
+      else ((m.lf.bt = to), (m.lf.planted = true));
+    },
+    basic() {
+      ui.basics = true;
+    },
+    hints() {},
+    states() {
+      h0.states.Shield = { v: 4, t: 2 };
+      h0.states.Haste = { t: 1 };
+      h0.states.Burn = { v: 2, t: 3 };
+      const foe = nearestFoe(h0);
+      if (foe) ((foe.states.Weak = { t: 2 }), (foe.shield = 3), moveTo(foe, h0.lf.x + 0.06, h0.lf.z + 0.03));
+    },
+    busy() {
+      SETUP.states();
+      SETUP.away();
+      m.heroes.forEach((h, i) => i && (h.states.Shield = { v: 2 + i, t: 2 }));
+      standing().forEach((e, i) => i % 3 === 0 && (e.states.Burn = { v: 1, t: 2 }));
+    },
+  };
+  (SETUP[state] || SETUP.fresh)();
+
+  /* ── the drawing under the HUD: pads, props, bodies, the cursor. Nothing here is the game's look. ── */
+  const COL = { open: '#16304a', rough: '#2a2f3a', water: '#123a52', gap: '#0a1220' };
+  function disc(x, y, z, r, fill, stroke) {
+    const p = project(x, y, z);
+    ctx.beginPath();
+    ctx.ellipse(p.x, p.y, r * cam.k, r * cam.k * 0.62, 0, 0, Math.PI * 2);
+    if (fill) ((ctx.fillStyle = fill), ctx.fill());
+    if (stroke) ((ctx.strokeStyle = stroke), (ctx.lineWidth = 1.5), ctx.stroke());
+  }
+  function body(u, fill) {
+    const a = project(u.lf.x, u.lf.y, u.lf.z);
+    const b = project(u.lf.x, u.lf.y + (u.lf.h || 0.018), u.lf.z);
+    const w = Math.max(5, (u.lf.r || 0.006) * cam.k);
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    ctx.roundRect(a.x - w, b.y, w * 2, a.y - b.y, w);
+    ctx.fill();
+  }
+  function drawBack() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (back.width !== Math.round(cam.W * dpr) || back.height !== Math.round(cam.H * dpr)) {
+      back.width = Math.round(cam.W * dpr);
+      back.height = Math.round(cam.H * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const sky = ctx.createLinearGradient(0, 0, 0, cam.H);
+    sky.addColorStop(0, '#0b1830');
+    sky.addColorStop(1, '#07101e');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, cam.W, cam.H);
+    const site = m.lf.site;
+    Object.keys(site.pads || {}).forEach((k) => {
+      const p = site.pads[k];
+      disc(p.x, p.y || 0, p.z, p.r || 0.035, COL[p.kind] || COL.open, 'rgba(94,200,216,0.14)');
+    });
+    (m.lf.zones || []).forEach((zn) => zn.kind === 'disc' && disc(zn.x, cam.y, zn.z, zn.r, 'rgba(229,106,143,0.16)', 'rgba(229,106,143,0.7)'));
+    (site.props || []).forEach((p) => {
+      const s = project(p.x, p.y || 0, p.z);
+      ctx.fillStyle = p.kind === 'burrow' ? '#3a2330' : '#cdb68a';
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y - 9);
+      ctx.lineTo(s.x + 7, s.y);
+      ctx.lineTo(s.x, s.y + 5);
+      ctx.lineTo(s.x - 7, s.y);
+      ctx.fill();
+    });
+    (m.vehicles || []).forEach((v) => {
+      if (!v.lf) return;
+      const s = project(v.lf.x, v.lf.y, v.lf.z);
+      ctx.fillStyle = '#3d5a80';
+      ctx.beginPath();
+      ctx.roundRect(s.x - 22, s.y - 12, 44, 16, 6);
+      ctx.fill();
+    });
+    const riding = (h) => h.ride != null;
+    m.enemies.forEach((e) => e.alive && e.lf && body(e, '#e56a8f'));
+    m.heroes.forEach((h) => h.lf && !riding(h) && body(h, h.downed ? '#5b6b82' : h.uid === ui.flown ? '#b8f06a' : '#e3eaf4'));
+    if (ui.cursor.ok && ui.cursor.sx != null) {
+      ctx.strokeStyle = ui.armed ? '#b8f06a' : 'rgba(227,234,244,0.5)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(ui.cursor.sx, ui.cursor.sy, 9, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  }
+
+  /* ── the mouse on the land, and a handful of the game's keys so the page can be tried by hand ── */
+  back.addEventListener('mousemove', (ev) => {
+    const p = unproject(ev.clientX, ev.clientY);
+    ui.cursor = { ok: true, x: p.x, y: cam.y, z: p.z, sx: ev.clientX, sy: ev.clientY };
+    refreshAim();
+  });
+  back.addEventListener('mousedown', () => {
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    const a = ui.armed;
+    if (!a || ui.paused) return;
+    const aim = ui.aim || {};
+    const c = { uid: ui.flown, tx: aim.x != null ? aim.x : ui.cursor.x, tz: aim.z != null ? aim.z : ui.cursor.z, ty: aim.y != null ? aim.y : ui.cursor.y, target: aim.target != null ? aim.target : null };
+    if (a.kind === 'face') sendNow(Object.assign(c, { t: 'face', card: a.card, face: a.face || 'P' }));
+    else if (a.kind === 'basic') sendNow(Object.assign(c, { t: 'basic', key: a.key }));
+    else if (a.kind === 'gear') sendNow(Object.assign(c, { t: 'gear', gear: a.gear, i: a.i }));
+    else if (a.kind === 'vcard') sendNow(Object.assign(c, { t: 'vcard', i: a.i }));
+    else if (a.kind === 'shape') sendNow(Object.assign(c, { t: 'shape', cast: a.cast }));
+    LF.Mission.disarm();
+  });
+  window.addEventListener('keydown', (ev) => {
+    if (ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    const k = ev.key;
+    if (k === 'Escape') LF.Mission.pause();
+    else if (ui.paused) return;
+    else if (k === 'b' || k === 'B') LF.Mission.basics();
+    else if (k === 'f' || k === 'F') LF.Mission.flip();
+    else if (k === 'q' || k === 'Q') ((ui.focus = !ui.focus), (ui.speed = ui.focus ? 0.2 : 1));
+    else if (k >= '1' && k <= '9') {
+      const cid = LF.Hud.keyOrder(flown())[+k - 1];
+      if (cid && !(document.activeElement && document.activeElement.tagName === 'BUTTON')) LF.Mission.arm({ kind: 'face', card: cid, face: 'P' });
+    }
+  });
+
+  /* ── the loop ── */
+  LF.Hud.measure = q.get('perf') === '1';
+  LF.Hud.debug = q.get('debug') === '1';
+  LF.Hud.mount(document.getElementById('lf-hud-root'));
+  let last = performance.now();
+  let acc = 0;
+  let frames = 0;
+  let simFail = '';
+  function tick(now) {
+    const dt = Math.min(100, now - last);
+    last = now;
+    if (live && !ui.paused && !m.over && !simFail && typeof LF.step === 'function') {
+      acc += dt * (ui.focus ? ui.speed : 1);
+      const step = 1000 / (LF.HZ || 30);
+      let n = 0;
+      while (acc >= step && n++ < 4) {
+        acc -= step;
+        try {
+          LF.step(m, queue.splice(0));
+          LF.Hud.events(LF.rt(m).ev.slice());
+        } catch (e) {
+          simFail = e.message;
+          LF.Hud.say('Sim stopped: ' + e.message, 'bad');
+        }
+      }
+    }
+    aimCam();
+    drawBack();
+    LF.Hud.frame(m, ui);
+    frames++;
+    window.requestAnimationFrame(tick);
+  }
+  window.requestAnimationFrame(tick);
+  if (state === 'busy') {
+    // numbers in the air, as a fight makes them
+    window.setTimeout(() => {
+      const es = standing().slice(0, 4);
+      LF.Hud.events(es.map((e, i) => ({ t: 'hit', src: h0.uid, tgt: e.uid, n: 2 + i, kind: 'phys' })).concat([{ t: 'heal', uid: h0.uid, n: 3 }]));
+    }, 300);
+  }
+
+  /* what a check reads */
+  window.__hud = {
+    get ready() {
+      const css = document.getElementById('lf-hud-css');
+      return frames > 2 && !!css && css.getAttribute('data-ready') === '1';
+    },
+    m,
+    ui,
+    notes,
+    get frames() {
+      return frames;
+    },
+    get simFail() {
+      return simFail;
+    },
+    perf: (reset) => LF.Hud.perf(reset),
+    state,
+  };
+
+  /* Query parameters:
+       a       archetype: swarm vault hidden cascade salvage survey crossing elite boss   (default swarm; ride -> crossing)
+       squad   solo | duo | trio | ids separated by commas (cavitt, marish, ossa, veil, mycel, kess)
+       tier    1 to 3 (default 2)        seed  any number (default 7)
+       state   fresh armed poor away empty downed ride prompt working wreck paused won lost planted basic hints states busy
+       foes    make at least this many foes stand (busy -> 12)
+       live    1: run the sim at its own rate        perf  1: time LF.Hud.frame (read window.__hud.perf())
+       cam     fit: the whole site on screen         zoom  px per map unit when following the flown pilot
+       hints   1: show the first-time hints          debug 1: the sim's soft warnings in the Terminal */
+})();
+</script>
+</body>
+</html>

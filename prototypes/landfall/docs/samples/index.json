@@ -1,0 +1,453 @@
+{
+ "engine": "prototypes/landfall/game/tumult-engine.js",
+ "seed": 20261204,
+ "version": "2.149.1",
+ "squads": {
+  "solo": {
+   "heroes": [
+    "cavitt_1507"
+   ],
+   "scale": {
+    "size": 0,
+    "power": 10,
+    "over": 0,
+    "under": 10,
+    "hp": 60,
+    "foes": 0,
+    "fewer": 2,
+    "need": -1,
+    "swarm": -1,
+    "clock": 1
+   },
+   "missions": {
+    "swarm": {
+     "tier": 1,
+     "row": 0,
+     "stop": 2,
+     "seed": 3582056833,
+     "page": "lagoon",
+     "title": "The Thinning Swarm",
+     "objective": "hold",
+     "foes": [
+      "biter"
+     ],
+     "starts": [
+      6,
+      7
+     ],
+     "nodes": 16,
+     "clock": 10,
+     "foeHp": 60,
+     "foeLv": -1,
+     "vehicles": null
+    },
+    "vault": {
+     "tier": 1,
+     "row": 0,
+     "stop": 0,
+     "seed": 1632405359,
+     "page": "hamlet",
+     "title": "The High Ledge",
+     "objective": "vault",
+     "foes": [
+      "warden"
+     ],
+     "starts": [
+      6,
+      11
+     ],
+     "nodes": 17,
+     "clock": 10,
+     "foeHp": 60,
+     "foeLv": -1,
+     "vehicles": null
+    },
+    "hidden": {
+     "tier": 1,
+     "row": 1,
+     "stop": 4,
+     "seed": 1646187886,
+     "page": "lagoon",
+     "title": "What the Wind Buried",
+     "objective": "find",
+     "foes": [
+      "lurker"
+     ],
+     "starts": [
+      1,
+      6
+     ],
+     "nodes": 16,
+     "clock": 11,
+     "foeHp": 60,
+     "foeLv": -1,
+     "vehicles": null
+    },
+    "cascade": {
+     "tier": 1,
+     "row": 0,
+     "stop": 1,
+     "seed": 2681518748,
+     "page": "wreckflats",
+     "title": "Cascade",
+     "objective": "valve",
+     "foes": [
+      "kiter"
+     ],
+     "starts": [
+      1,
+      6
+     ],
+     "nodes": 16,
+     "clock": 10,
+     "foeHp": 60,
+     "foeLv": -1,
+     "vehicles": null
+    },
+    "salvage": {
+     "tier": 1,
+     "row": 1,
+     "stop": 5,
+     "seed": 3953893658,
+     "page": "hamlet",
+     "title": "Salvage Before the Tide",
+     "objective": "salvage",
+     "foes": [
+      "biter"
+     ],
+     "starts": [
+      1,
+      11
+     ],
+     "nodes": 16,
+     "clock": 8,
+     "foeHp": 60,
+     "foeLv": -1,
+     "vehicles": null
+    },
+    "survey": {
+     "tier": 2,
+     "row": 3,
+     "stop": 10,
+     "seed": 3831243268,
+     "page": "quarry",
+     "title": "Survey Before Nightfall",
+     "objective": "survey",
+     "foes": [
+      "biter"
+     ],
+     "starts": [
+      1,
+      11
+     ],
+     "nodes": 16,
+     "clock": 6,
+     "foeHp": 60,
+     "foeLv": -1,
+     "vehicles": null
+    },
+    "crossing": {
+     "tier": 2,
+     "row": 3,
+     "stop": 9,
+     "seed": 3105166491,
+     "page": "saltflat",
+     "title": "The Long Crossing",
+     "objective": "survey",
+     "foes": [
+      "kiter",
+      "biter",
+      "stinger",
+      "brute"
+     ],
+     "starts": [
+      9,
+      17
+     ],
+     "nodes": 32,
+     "clock": 8,
+     "foeHp": 60,
+     "foeLv": -1,
+     "vehicles": [
+      "runner"
+     ]
+    },
+    "elite": {
+     "tier": 2,
+     "row": 2,
+     "stop": 7,
+     "seed": 813521748,
+     "page": "barricade",
+     "title": "The Enforcer",
+     "objective": "kill",
+     "foes": [
+      "bulwark",
+      "biter"
+     ],
+     "starts": [
+      6,
+      11
+     ],
+     "nodes": 15,
+     "clock": null,
+     "foeHp": 60,
+     "foeLv": -1,
+     "vehicles": null
+    },
+    "boss": {
+     "tier": 3,
+     "row": 6,
+     "stop": 18,
+     "seed": 3298748080,
+     "page": "seacliff",
+     "title": "The Wind Knot",
+     "objective": "kill",
+     "foes": [
+      "heart",
+      "spawner",
+      "spawner"
+     ],
+     "starts": [
+      6,
+      1
+     ],
+     "nodes": 16,
+     "clock": null,
+     "foeHp": 45,
+     "foeLv": -1,
+     "vehicles": null
+    }
+   }
+  },
+  "pair": {
+   "heroes": [
+    "cavitt_1507",
+    "ossa_9963"
+   ],
+   "scale": {
+    "size": 0,
+    "power": 20,
+    "over": 0,
+    "under": 0,
+    "hp": 100,
+    "foes": 0,
+    "fewer": 0,
+    "need": 0,
+    "swarm": 0,
+    "clock": 0
+   },
+   "missions": {
+    "swarm": {
+     "tier": 1,
+     "row": 0,
+     "stop": 2,
+     "seed": 3582056833,
+     "page": "lagoon",
+     "title": "The Thinning Swarm",
+     "objective": "hold",
+     "foes": [
+      "biter",
+      "biter",
+      "stinger"
+     ],
+     "starts": [
+      6,
+      7
+     ],
+     "nodes": 16,
+     "clock": 10,
+     "foeHp": 100,
+     "foeLv": 0,
+     "vehicles": null
+    },
+    "vault": {
+     "tier": 1,
+     "row": 0,
+     "stop": 0,
+     "seed": 1632405359,
+     "page": "hamlet",
+     "title": "The High Ledge",
+     "objective": "vault",
+     "foes": [
+      "warden",
+      "stinger",
+      "biter"
+     ],
+     "starts": [
+      6,
+      11
+     ],
+     "nodes": 17,
+     "clock": 9,
+     "foeHp": 100,
+     "foeLv": 0,
+     "vehicles": null
+    },
+    "hidden": {
+     "tier": 1,
+     "row": 1,
+     "stop": 4,
+     "seed": 1646187886,
+     "page": "lagoon",
+     "title": "What the Wind Buried",
+     "objective": "find",
+     "foes": [
+      "lurker",
+      "binder"
+     ],
+     "starts": [
+      1,
+      6
+     ],
+     "nodes": 16,
+     "clock": 10,
+     "foeHp": 100,
+     "foeLv": 0,
+     "vehicles": null
+    },
+    "cascade": {
+     "tier": 1,
+     "row": 0,
+     "stop": 1,
+     "seed": 2681518748,
+     "page": "wreckflats",
+     "title": "Cascade",
+     "objective": "valve",
+     "foes": [
+      "kiter",
+      "biter",
+      "biter"
+     ],
+     "starts": [
+      1,
+      6
+     ],
+     "nodes": 16,
+     "clock": 9,
+     "foeHp": 100,
+     "foeLv": 0,
+     "vehicles": null
+    },
+    "salvage": {
+     "tier": 1,
+     "row": 1,
+     "stop": 5,
+     "seed": 3953893658,
+     "page": "hamlet",
+     "title": "What the Water Left",
+     "objective": "salvage",
+     "foes": [
+      "biter"
+     ],
+     "starts": [
+      1,
+      11
+     ],
+     "nodes": 16,
+     "clock": 7,
+     "foeHp": 100,
+     "foeLv": 0,
+     "vehicles": null
+    },
+    "survey": {
+     "tier": 2,
+     "row": 3,
+     "stop": 10,
+     "seed": 3831243268,
+     "page": "quarry",
+     "title": "Survey Before Nightfall",
+     "objective": "survey",
+     "foes": [
+      "biter"
+     ],
+     "starts": [
+      1,
+      11
+     ],
+     "nodes": 16,
+     "clock": 5,
+     "foeHp": 100,
+     "foeLv": 0,
+     "vehicles": null
+    },
+    "crossing": {
+     "tier": 2,
+     "row": 3,
+     "stop": 9,
+     "seed": 3105166491,
+     "page": "saltflat",
+     "title": "Signal Fires",
+     "objective": "survey",
+     "foes": [
+      "kiter",
+      "biter",
+      "stinger",
+      "brute",
+      "binder",
+      "biter"
+     ],
+     "starts": [
+      9,
+      17
+     ],
+     "nodes": 32,
+     "clock": 7,
+     "foeHp": 100,
+     "foeLv": 0,
+     "vehicles": [
+      "runner",
+      "crawler"
+     ]
+    },
+    "elite": {
+     "tier": 2,
+     "row": 2,
+     "stop": 7,
+     "seed": 813521748,
+     "page": "barricade",
+     "title": "The Enforcer",
+     "objective": "kill",
+     "foes": [
+      "bulwark",
+      "biter",
+      "stinger",
+      "biter"
+     ],
+     "starts": [
+      6,
+      11
+     ],
+     "nodes": 15,
+     "clock": null,
+     "foeHp": 100,
+     "foeLv": 0,
+     "vehicles": null
+    },
+    "boss": {
+     "tier": 3,
+     "row": 6,
+     "stop": 18,
+     "seed": 3298748080,
+     "page": "seacliff",
+     "title": "The Wind Knot",
+     "objective": "kill",
+     "foes": [
+      "heart",
+      "spawner",
+      "spawner",
+      "biter"
+     ],
+     "starts": [
+      6,
+      1
+     ],
+     "nodes": 16,
+     "clock": null,
+     "foeHp": 100,
+     "foeLv": 0,
+     "vehicles": null
+    }
+   }
+  }
+ }
+}

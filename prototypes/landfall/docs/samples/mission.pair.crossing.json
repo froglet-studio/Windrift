@@ -1,0 +1,1700 @@
+{
+ "seed": 3105166491,
+ "rngs": {
+  "dice": 351407393,
+  "foes": 1396087772,
+  "hybrid": 1435110586
+ },
+ "uids": 10,
+ "archetype": "crossing",
+ "tier": 2,
+ "board": {
+  "nodes": {
+   "1": {
+    "id": 1,
+    "x": 0,
+    "y": 0,
+    "zones": [
+     "A"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "A1"
+   },
+   "2": {
+    "id": 2,
+    "x": 1.3,
+    "y": 0,
+    "zones": [
+     "A"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "B1"
+   },
+   "3": {
+    "id": 3,
+    "x": 2.6,
+    "y": 0,
+    "zones": [
+     "B"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": {
+     "kind": "mark",
+     "el": "C",
+     "veiled": false
+    },
+    "start": false,
+    "terrain": "rough",
+    "label": "C1"
+   },
+   "4": {
+    "id": 4,
+    "x": 3.9,
+    "y": 0,
+    "zones": [
+     "B"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": {
+     "kind": "mark",
+     "el": "S",
+     "veiled": false
+    },
+    "start": false,
+    "label": "D1"
+   },
+   "5": {
+    "id": 5,
+    "x": 5.2,
+    "y": 0,
+    "zones": [
+     "C"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "E1"
+   },
+   "6": {
+    "id": 6,
+    "x": 6.5,
+    "y": 0,
+    "zones": [
+     "C"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "F1"
+   },
+   "7": {
+    "id": 7,
+    "x": 7.8,
+    "y": 0,
+    "zones": [
+     "D"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "G1"
+   },
+   "8": {
+    "id": 8,
+    "x": 9.1,
+    "y": 0,
+    "zones": [
+     "D"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "H1"
+   },
+   "9": {
+    "id": 9,
+    "x": 0,
+    "y": 1.2,
+    "zones": [
+     "A",
+     "E"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "A2"
+   },
+   "10": {
+    "id": 10,
+    "x": 1.3,
+    "y": 1.2,
+    "zones": [
+     "A",
+     "E"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "B2"
+   },
+   "11": {
+    "id": 11,
+    "x": 2.6,
+    "y": 1.2,
+    "zones": [
+     "B",
+     "E"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": true,
+    "objective": null,
+    "start": false,
+    "label": "C2"
+   },
+   "12": {
+    "id": 12,
+    "x": 3.9,
+    "y": 1.2,
+    "zones": [
+     "B",
+     "E"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "terrain": "gap",
+    "label": "D2"
+   },
+   "13": {
+    "id": 13,
+    "x": 5.2,
+    "y": 1.2,
+    "zones": [
+     "C",
+     "E"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": {
+     "kind": "mark",
+     "el": "S",
+     "veiled": false
+    },
+    "start": false,
+    "label": "E2"
+   },
+   "14": {
+    "id": 14,
+    "x": 6.5,
+    "y": 1.2,
+    "zones": [
+     "C",
+     "E"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "terrain": "gap",
+    "label": "F2"
+   },
+   "15": {
+    "id": 15,
+    "x": 7.8,
+    "y": 1.2,
+    "zones": [
+     "D",
+     "E"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": {
+     "kind": "mark",
+     "el": "M",
+     "veiled": false
+    },
+    "start": false,
+    "label": "G2"
+   },
+   "16": {
+    "id": 16,
+    "x": 9.1,
+    "y": 1.2,
+    "zones": [
+     "D",
+     "E"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "H2"
+   },
+   "17": {
+    "id": 17,
+    "x": 0,
+    "y": 2.4,
+    "zones": [
+     "A"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "A3"
+   },
+   "18": {
+    "id": 18,
+    "x": 1.3,
+    "y": 2.4,
+    "zones": [
+     "A"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "terrain": "rough",
+    "label": "B3"
+   },
+   "19": {
+    "id": 19,
+    "x": 2.6,
+    "y": 2.4,
+    "zones": [
+     "B"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "C3"
+   },
+   "20": {
+    "id": 20,
+    "x": 3.9,
+    "y": 2.4,
+    "zones": [
+     "B"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": {
+     "kind": "mark",
+     "el": "M",
+     "veiled": false
+    },
+    "start": false,
+    "label": "D3"
+   },
+   "21": {
+    "id": 21,
+    "x": 5.2,
+    "y": 2.4,
+    "zones": [
+     "C"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "E3"
+   },
+   "22": {
+    "id": 22,
+    "x": 6.5,
+    "y": 2.4,
+    "zones": [
+     "C"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "terrain": "gap",
+    "label": "F3"
+   },
+   "23": {
+    "id": 23,
+    "x": 7.8,
+    "y": 2.4,
+    "zones": [
+     "D"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": true,
+    "objective": null,
+    "start": false,
+    "label": "G3"
+   },
+   "24": {
+    "id": 24,
+    "x": 9.1,
+    "y": 2.4,
+    "zones": [
+     "D"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "H3"
+   },
+   "25": {
+    "id": 25,
+    "x": 0,
+    "y": 3.6,
+    "zones": [
+     "A"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "A4"
+   },
+   "26": {
+    "id": 26,
+    "x": 1.3,
+    "y": 3.6,
+    "zones": [
+     "A"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "B4"
+   },
+   "27": {
+    "id": 27,
+    "x": 2.6,
+    "y": 3.6,
+    "zones": [
+     "B"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "terrain": "rough",
+    "label": "C4"
+   },
+   "28": {
+    "id": 28,
+    "x": 3.9,
+    "y": 3.6,
+    "zones": [
+     "B"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "terrain": "gap",
+    "label": "D4"
+   },
+   "29": {
+    "id": 29,
+    "x": 5.2,
+    "y": 3.6,
+    "zones": [
+     "C"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": {
+     "kind": "mark",
+     "el": "M",
+     "veiled": false
+    },
+    "start": false,
+    "terrain": "rough",
+    "label": "E4"
+   },
+   "30": {
+    "id": 30,
+    "x": 6.5,
+    "y": 3.6,
+    "zones": [
+     "C"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "F4"
+   },
+   "31": {
+    "id": 31,
+    "x": 7.8,
+    "y": 3.6,
+    "zones": [
+     "D"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "terrain": "rough",
+    "label": "G4"
+   },
+   "32": {
+    "id": 32,
+    "x": 9.1,
+    "y": 3.6,
+    "zones": [
+     "D"
+    ],
+    "height": false,
+    "spawn": false,
+    "hazard": false,
+    "objective": null,
+    "start": false,
+    "label": "H4"
+   }
+  },
+  "edges": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    9
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    11
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    12
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    13
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    14
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    7,
+    15
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    9,
+    17
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    10,
+    18
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    19
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    12,
+    20
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    13,
+    21
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    14,
+    22
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    15,
+    23
+   ],
+   [
+    16,
+    24
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    17,
+    25
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    18,
+    26
+   ],
+   [
+    19,
+    20
+   ],
+   [
+    19,
+    27
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    20,
+    28
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    21,
+    29
+   ],
+   [
+    22,
+    23
+   ],
+   [
+    22,
+    30
+   ],
+   [
+    23,
+    24
+   ],
+   [
+    23,
+    31
+   ],
+   [
+    24,
+    32
+   ],
+   [
+    25,
+    26
+   ],
+   [
+    26,
+    27
+   ],
+   [
+    27,
+    28
+   ],
+   [
+    28,
+    29
+   ],
+   [
+    29,
+    30
+   ],
+   [
+    30,
+    31
+   ],
+   [
+    31,
+    32
+   ]
+  ],
+  "climb": [],
+  "at": {
+   "0,0": 1,
+   "1,0": 2,
+   "2,0": 3,
+   "3,0": 4,
+   "4,0": 5,
+   "5,0": 6,
+   "6,0": 7,
+   "7,0": 8,
+   "0,1": 9,
+   "1,1": 10,
+   "2,1": 11,
+   "3,1": 12,
+   "4,1": 13,
+   "5,1": 14,
+   "6,1": 15,
+   "7,1": 16,
+   "0,2": 17,
+   "1,2": 18,
+   "2,2": 19,
+   "3,2": 20,
+   "4,2": 21,
+   "5,2": 22,
+   "6,2": 23,
+   "7,2": 24,
+   "0,3": 25,
+   "1,3": 26,
+   "2,3": 27,
+   "3,3": 28,
+   "4,3": 29,
+   "5,3": 30,
+   "6,3": 31,
+   "7,3": 32
+  },
+  "cols": 8,
+  "rows": 4,
+  "nextId": 33,
+  "page": "saltflat",
+  "walkAdj": {
+   "1": [
+    2,
+    9
+   ],
+   "2": [
+    1,
+    3,
+    10
+   ],
+   "3": [
+    2,
+    4,
+    11
+   ],
+   "4": [
+    3,
+    5
+   ],
+   "5": [
+    4,
+    6,
+    13
+   ],
+   "6": [
+    5,
+    7
+   ],
+   "7": [
+    6,
+    8,
+    15
+   ],
+   "8": [
+    7,
+    16
+   ],
+   "9": [
+    1,
+    10,
+    17
+   ],
+   "10": [
+    2,
+    9,
+    11,
+    18
+   ],
+   "11": [
+    3,
+    10,
+    19
+   ],
+   "12": [],
+   "13": [
+    5,
+    21
+   ],
+   "14": [],
+   "15": [
+    7,
+    16,
+    23
+   ],
+   "16": [
+    8,
+    15,
+    24
+   ],
+   "17": [
+    9,
+    18,
+    25
+   ],
+   "18": [
+    10,
+    17,
+    19,
+    26
+   ],
+   "19": [
+    11,
+    18,
+    20,
+    27
+   ],
+   "20": [
+    19,
+    21
+   ],
+   "21": [
+    13,
+    20,
+    29
+   ],
+   "22": [],
+   "23": [
+    15,
+    24,
+    31
+   ],
+   "24": [
+    16,
+    23,
+    32
+   ],
+   "25": [
+    17,
+    26
+   ],
+   "26": [
+    18,
+    25,
+    27
+   ],
+   "27": [
+    19,
+    26
+   ],
+   "28": [],
+   "29": [
+    21,
+    30
+   ],
+   "30": [
+    29,
+    31
+   ],
+   "31": [
+    23,
+    30,
+    32
+   ],
+   "32": [
+    24,
+    31
+   ]
+  },
+  "allAdj": {
+   "1": [
+    2,
+    9
+   ],
+   "2": [
+    1,
+    3,
+    10
+   ],
+   "3": [
+    2,
+    4,
+    11
+   ],
+   "4": [
+    3,
+    5,
+    12
+   ],
+   "5": [
+    4,
+    6,
+    13
+   ],
+   "6": [
+    5,
+    7,
+    14
+   ],
+   "7": [
+    6,
+    8,
+    15
+   ],
+   "8": [
+    7,
+    16
+   ],
+   "9": [
+    1,
+    10,
+    17
+   ],
+   "10": [
+    2,
+    9,
+    11,
+    18
+   ],
+   "11": [
+    3,
+    10,
+    12,
+    19
+   ],
+   "12": [
+    4,
+    11,
+    13,
+    20
+   ],
+   "13": [
+    5,
+    12,
+    14,
+    21
+   ],
+   "14": [
+    6,
+    13,
+    15,
+    22
+   ],
+   "15": [
+    7,
+    14,
+    16,
+    23
+   ],
+   "16": [
+    8,
+    15,
+    24
+   ],
+   "17": [
+    9,
+    18,
+    25
+   ],
+   "18": [
+    10,
+    17,
+    19,
+    26
+   ],
+   "19": [
+    11,
+    18,
+    20,
+    27
+   ],
+   "20": [
+    12,
+    19,
+    21,
+    28
+   ],
+   "21": [
+    13,
+    20,
+    22,
+    29
+   ],
+   "22": [
+    14,
+    21,
+    23,
+    30
+   ],
+   "23": [
+    15,
+    22,
+    24,
+    31
+   ],
+   "24": [
+    16,
+    23,
+    32
+   ],
+   "25": [
+    17,
+    26
+   ],
+   "26": [
+    18,
+    25,
+    27
+   ],
+   "27": [
+    19,
+    26,
+    28
+   ],
+   "28": [
+    20,
+    27,
+    29
+   ],
+   "29": [
+    21,
+    28,
+    30
+   ],
+   "30": [
+    22,
+    29,
+    31
+   ],
+   "31": [
+    23,
+    30,
+    32
+   ],
+   "32": [
+    24,
+    31
+   ]
+  },
+  "fog": 0
+ },
+ "heroes": [
+  {
+   "kind": "hero",
+   "uid": 1,
+   "id": "cavitt_1507",
+   "name": "Rosh",
+   "title": "the Brawler-in-the-Cloud",
+   "species": [
+    "human",
+    "octopus",
+    "raven"
+   ],
+   "cards": [
+    "oct_cloak",
+    "oct_jet",
+    "rav_mob",
+    "rav_carrion",
+    "hum_throw",
+    "hum_mind"
+   ],
+   "reserve": [],
+   "up": {
+    "oct_cloak": [
+     0,
+     1
+    ],
+    "oct_jet": [
+     1,
+     0
+    ],
+    "rav_mob": [
+     2,
+     0
+    ],
+    "rav_carrion": [
+     1,
+     1
+    ],
+    "hum_throw": [
+     0,
+     0
+    ],
+    "hum_mind": [
+     0,
+     0
+    ]
+   },
+   "hp": 26,
+   "maxHp": 26,
+   "pos": 9,
+   "pool": 11,
+   "held": [
+    "T",
+    "AP",
+    "AP",
+    "AP"
+   ],
+   "temp": [],
+   "track": [],
+   "states": {},
+   "gear": [],
+   "consumables": [],
+   "downed": false,
+   "upUnspent": 0,
+   "bound": {},
+   "stats": {
+    "dmgDealt": 0,
+    "dmgTaken": 0,
+    "kills": 0
+   },
+   "boons": [],
+   "faces": null,
+   "pets": [],
+   "heldDie": [
+    "C",
+    "plain",
+    "plain",
+    "plain"
+   ],
+   "rested": false,
+   "carrying": 0,
+   "roundFlags": {
+    "struck": false
+   },
+   "ride": 9,
+   "freeMove": 0
+  },
+  {
+   "kind": "hero",
+   "uid": 2,
+   "id": "ossa_9963",
+   "name": "Nedira",
+   "title": "the Bulwark",
+   "species": [
+    "human",
+    "hedgehog",
+    "tortoise"
+   ],
+   "cards": [
+    "tor_shell",
+    "tor_beak",
+    "heh_spines",
+    "heh_burst",
+    "hum_grip",
+    "hum_persist"
+   ],
+   "reserve": [],
+   "up": {
+    "tor_shell": [
+     1,
+     2
+    ],
+    "tor_beak": [
+     1,
+     0
+    ],
+    "heh_spines": [
+     1,
+     1
+    ],
+    "heh_burst": [
+     0,
+     0
+    ],
+    "hum_grip": [
+     0,
+     0
+    ],
+    "hum_persist": [
+     0,
+     0
+    ]
+   },
+   "hp": 26,
+   "maxHp": 26,
+   "pos": 17,
+   "pool": 11,
+   "held": [
+    "M",
+    "S",
+    "C",
+    "AP"
+   ],
+   "temp": [],
+   "track": [],
+   "states": {
+    "HazardImmune": {
+     "t": 99,
+     "ride": true
+    }
+   },
+   "gear": [],
+   "consumables": [],
+   "downed": false,
+   "upUnspent": 0,
+   "bound": {},
+   "stats": {
+    "dmgDealt": 0,
+    "dmgTaken": 0,
+    "kills": 0
+   },
+   "boons": [],
+   "faces": null,
+   "pets": [],
+   "heldDie": [
+    "M",
+    "plain",
+    "plain",
+    "plain"
+   ],
+   "rested": false,
+   "carrying": 0,
+   "roundFlags": {
+    "struck": false
+   },
+   "ride": 10,
+   "freeMove": 0
+  }
+ ],
+ "enemies": [
+  {
+   "kind": "enemy",
+   "uid": 3,
+   "type": "kiter",
+   "name": "Kiter",
+   "glyph": "🏹",
+   "tier": 2,
+   "pos": 32,
+   "speed": 2,
+   "hp": 17,
+   "maxHp": 17,
+   "shield": 0,
+   "baseShield": 0,
+   "states": {},
+   "intent": {
+    "key": "shot",
+    "target": 2,
+    "targetName": "Nedira",
+    "label": "Shot → Nedira (4 zone)",
+    "dmg": 4,
+    "kind": "los",
+    "retreat": false
+   },
+   "alive": true,
+   "elite": false,
+   "boss": false,
+   "role": "zoner",
+   "anchoredPerm": false,
+   "spawnEvery": 0,
+   "spawnCounter": 0,
+   "phase": 1,
+   "ti": 1,
+   "clades": [
+    "cheetah",
+    "porcupine",
+    "mantis_shrimp"
+   ],
+   "hy": {
+    "traits": [
+     "che_trip",
+     "por_shed",
+     "msh_burrow"
+    ],
+    "level": 2,
+    "P": 1,
+    "E": 0,
+    "cd": 0
+   }
+  },
+  {
+   "kind": "enemy",
+   "uid": 4,
+   "type": "biter",
+   "name": "Biter",
+   "glyph": "🦷",
+   "tier": 2,
+   "pos": 21,
+   "speed": 2,
+   "hp": 7,
+   "maxHp": 7,
+   "shield": 0,
+   "baseShield": 0,
+   "states": {},
+   "intent": {
+    "key": "bite",
+    "target": 2,
+    "targetName": "Nedira",
+    "label": "Bite → Nedira (3)",
+    "dmg": 3,
+    "kind": "melee"
+   },
+   "alive": true,
+   "elite": false,
+   "boss": false,
+   "role": "swarm",
+   "anchoredPerm": false,
+   "spawnEvery": 0,
+   "spawnCounter": 0,
+   "phase": 1,
+   "ti": 1,
+   "clades": [
+    "mouse",
+    "crocodile",
+    "beetle"
+   ],
+   "hy": {
+    "traits": [
+     "jer_vibrissae",
+     "cro_jaws",
+     "hop_exo"
+    ],
+    "level": 2,
+    "P": 1,
+    "E": 0,
+    "cd": 0
+   }
+  },
+  {
+   "kind": "enemy",
+   "uid": 5,
+   "type": "stinger",
+   "name": "Stinger",
+   "glyph": "🪡",
+   "tier": 2,
+   "pos": 24,
+   "speed": 1,
+   "hp": 7,
+   "maxHp": 7,
+   "shield": 0,
+   "baseShield": 0,
+   "states": {},
+   "intent": {
+    "key": "sting",
+    "target": 2,
+    "targetName": "Nedira",
+    "label": "Sting → Nedira (3 zone)",
+    "dmg": 3,
+    "kind": "los"
+   },
+   "alive": true,
+   "elite": false,
+   "boss": false,
+   "role": "swarm",
+   "anchoredPerm": false,
+   "spawnEvery": 0,
+   "spawnCounter": 0,
+   "phase": 1,
+   "ti": 1,
+   "clades": [
+    "scorpion",
+    "hummingbird",
+    "lionfish"
+   ],
+   "hy": {
+    "traits": [
+     "sco_pincers",
+     "hmb_torpor",
+     "eel_buoyancy"
+    ],
+    "level": 2,
+    "P": 1,
+    "E": 0,
+    "cd": 0
+   }
+  },
+  {
+   "kind": "enemy",
+   "uid": 6,
+   "type": "brute",
+   "name": "Brute",
+   "glyph": "🦍",
+   "tier": 2,
+   "pos": 7,
+   "speed": 1,
+   "hp": 24,
+   "maxHp": 24,
+   "shield": 0,
+   "baseShield": 0,
+   "states": {},
+   "intent": {
+    "key": "slam",
+    "target": 1,
+    "targetName": "Rosh",
+    "label": "Slam → node 9 (aimed) (6, push 1)",
+    "dmg": 6,
+    "kind": "melee",
+    "aim": 9
+   },
+   "alive": true,
+   "elite": false,
+   "boss": false,
+   "role": "bruiser",
+   "anchoredPerm": false,
+   "spawnEvery": 0,
+   "spawnCounter": 0,
+   "phase": 1,
+   "ti": 1,
+   "clades": [
+    "bison",
+    "walrus",
+    "mandrill"
+   ],
+   "hy": {
+    "traits": [
+     "hoof_ring",
+     "wal_ton",
+     "man_fang"
+    ],
+    "level": 2,
+    "P": 1,
+    "E": 0,
+    "cd": 0
+   }
+  },
+  {
+   "kind": "enemy",
+   "uid": 7,
+   "type": "binder",
+   "name": "Binder",
+   "glyph": "🕸️",
+   "tier": 2,
+   "pos": 5,
+   "speed": 1,
+   "hp": 17,
+   "maxHp": 17,
+   "shield": 0,
+   "baseShield": 0,
+   "states": {},
+   "intent": {
+    "key": "drain",
+    "target": 1,
+    "targetName": "Rosh",
+    "label": "Drain → Rosh (3, closing)",
+    "dmg": 3,
+    "kind": "melee"
+   },
+   "alive": true,
+   "elite": false,
+   "boss": false,
+   "role": "controller",
+   "anchoredPerm": false,
+   "spawnEvery": 0,
+   "spawnCounter": 0,
+   "phase": 1,
+   "ti": 1,
+   "clades": [
+    "flytrap",
+    "eel",
+    "cordyceps"
+   ],
+   "hy": {
+    "traits": [
+     "fly_digest",
+     "eel_gulp",
+     "cor_regrowth"
+    ],
+    "level": 2,
+    "P": 1,
+    "E": 0,
+    "cd": 0
+   }
+  },
+  {
+   "kind": "enemy",
+   "uid": 8,
+   "type": "biter",
+   "name": "Biter",
+   "glyph": "🦷",
+   "tier": 2,
+   "pos": 8,
+   "speed": 2,
+   "hp": 7,
+   "maxHp": 7,
+   "shield": 0,
+   "baseShield": 0,
+   "states": {},
+   "intent": {
+    "key": "bite",
+    "target": 1,
+    "targetName": "Rosh",
+    "label": "Bite → Rosh (3)",
+    "dmg": 3,
+    "kind": "melee"
+   },
+   "alive": true,
+   "elite": false,
+   "boss": false,
+   "role": "swarm",
+   "anchoredPerm": false,
+   "spawnEvery": 0,
+   "spawnCounter": 0,
+   "phase": 1,
+   "ti": 1,
+   "clades": [
+    "mouse",
+    "crocodile",
+    "beetle"
+   ],
+   "hy": {
+    "traits": [
+     "jer_gnaw",
+     "cro_gape",
+     "hop_exo"
+    ],
+    "level": 2,
+    "P": 1,
+    "E": 0,
+    "cd": 0
+   }
+  }
+ ],
+ "decoys": [],
+ "pets": [],
+ "dusk": [],
+ "air": {
+  "M": 0,
+  "C": 0,
+  "S": 0,
+  "T": 0,
+  "O": 0
+ },
+ "fields": [],
+ "objective": {
+  "kind": "survey",
+  "need": 5,
+  "total": 6,
+  "done": 0,
+  "text": "Light 5 of the 6 signal posts (get out, stand on one and Interact: 2 AP or a die of its element)"
+ },
+ "clock": {
+  "value": 7,
+  "label": "Rounds before dark",
+  "onZero": "lose"
+ },
+ "spawns": [],
+ "hazardSpread": null,
+ "bonus": [
+  {
+   "achieved": null,
+   "id": "fast",
+   "text": "Finish with 2+ rounds to spare",
+   "clockLeft": 2
+  },
+  {
+   "achieved": null,
+   "id": "intact",
+   "text": "No vehicle wrecked"
+  }
+ ],
+ "round": 1,
+ "phase": "hero",
+ "log": [
+  {
+   "r": 0,
+   "who": "sys",
+   "text": "Vehicles: Rosh brings a Runner; Nedira brings a Crawler."
+  },
+  {
+   "r": 0,
+   "who": "dm",
+   "text": "Signal posts stand far apart across country too wide to walk, and the light is going. Each player has brought a vehicle: drive it (1 AP a Drive), get out (1 AP) to light a post on foot, standing on it (Interact: 2 AP or a die of its element), and get back in. Foes patrol the far side."
+  },
+  {
+   "r": 0,
+   "who": "sys",
+   "text": "Heavy gravity: Anything shoved or pulled takes 1 damage for each space it is moved."
+  },
+  {
+   "r": 0,
+   "who": "sys",
+   "text": "Wind, toward the far edge (E): At the end of every round the wind moves every unit 1 space downwind, if a path leads there and the space is free. A shield, an anchor or a hover holds you; so does the Heart."
+  },
+  {
+   "r": 1,
+   "who": "sys",
+   "text": "— Round 1 —"
+  }
+ ],
+ "fx": [
+  {
+   "t": "roll",
+   "hero": 1,
+   "faces": [
+    "T",
+    "AP",
+    "AP",
+    "AP"
+   ],
+   "kinds": [
+    "C",
+    "plain",
+    "plain",
+    "plain"
+   ],
+   "at": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "roll",
+   "hero": 2,
+   "faces": [
+    "M",
+    "S",
+    "C",
+    "AP"
+   ],
+   "kinds": [
+    "M",
+    "plain",
+    "plain",
+    "plain"
+   ],
+   "at": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "round",
+   "round": 1
+  }
+ ],
+ "over": false,
+ "won": false,
+ "lost": false,
+ "purses": [
+  3,
+  3
+ ],
+ "owner": [
+  0,
+  1
+ ],
+ "secondWindUsed": false,
+ "stats": {
+  "kills": 0,
+  "lowHp": false,
+  "ambushDmg": 0,
+  "hazardDmg": 0,
+  "foundRound": null
+ },
+ "isBoss": false,
+ "page": "saltflat",
+ "place": {
+  "gravity": "heavy",
+  "g": 4,
+  "weather": "wind",
+  "wind": 1
+ },
+ "title": "Signal Fires",
+ "eliteKind": null,
+ "spawnedCount": 0,
+ "vehicles": [
+  {
+   "uid": 9,
+   "type": "runner",
+   "owner": 0,
+   "pos": 9,
+   "hull": 4,
+   "driver": 1,
+   "used": []
+  },
+  {
+   "uid": 10,
+   "type": "crawler",
+   "owner": 1,
+   "pos": 17,
+   "hull": 10,
+   "driver": 2,
+   "used": []
+  }
+ ]
+}

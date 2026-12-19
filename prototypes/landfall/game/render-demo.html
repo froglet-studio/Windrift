@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Landfall: renderer demo</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #070a14;
+        overflow: hidden;
+      }
+      canvas {
+        width: 100vw;
+        height: 100vh;
+        display: block;
+      }
+      #hud {
+        position: fixed;
+        left: 8px;
+        top: 6px;
+        font:
+          12px/1.45 ui-monospace,
+          Menlo,
+          Consolas,
+          monospace;
+        color: #f4e8d2;
+        text-shadow:
+          0 1px 2px #000,
+          0 0 6px #000;
+        white-space: pre;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <div id="hud">starting</div>
+    <!-- ?still=N one frame at N seconds   ?scale=0.5 buffer scale   ?seed=11   ?look=noon
+     ?yaw= ?pitch= ?dist= ?fov= fix the camera   ?shadows=0   ?half=1 16-bit height maps
+     ?steps=N march steps (200)   ?prims=N draw only the first N primitives   ?stress=1 fill every list to its cap -->
+    <script src="land.js"></script>
+    <script src="render.js"></script>
+    <script src="render-demo.js"></script>
+  </body>
+</html>
