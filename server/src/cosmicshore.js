@@ -20,6 +20,7 @@
    Only Cosmic Shore's server holds CS_SYNC_SECRET (a Worker secret here, a UGS secret there); with none set
    the route answers 404, as if it were not here.
    ========================================================================== */
+import { userOf } from './accounts.js';
 import { T } from './engine.gen.js';
 
 const json = (body, status = 200) =>
@@ -69,12 +70,10 @@ export async function handleCosmicShore(request, env) {
   if (!/^[A-Za-z0-9_-]{1,64}$/.test(player))
     return json({ error: 'invalid-argument', message: 'a UGS player id' }, 400);
   if (!env.DB) return json({ error: 'unavailable', message: 'no database bound' }, 503);
-  const link = await env.DB.prepare("SELECT user_id FROM identities WHERE provider = 'cosmicshore' AND subject = ?")
-    .bind(player)
-    .first();
-  if (!link) return json({ linked: false });
+  const owner = await userOf(env, 'cosmicshore', player);
+  if (!owner) return json({ linked: false });
   const row = await env.DB.prepare('SELECT data, updated_at FROM docs WHERE path = ?')
-    .bind('heroes/' + link.user_id)
+    .bind('heroes/' + owner)
     .first();
   const data = row ? JSON.parse(row.data) : { list: [] };
   return json({ linked: true, pilots: pilotsForShore(data.list), at: row ? row.updated_at : 0 });

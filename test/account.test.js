@@ -141,3 +141,87 @@ test('a session the server no longer knows is forgotten; delete removes the acco
   assert.equal(w.A.user(), null);
   assert.equal(w.env.DB.raw.prepare('SELECT COUNT(*) AS n FROM users WHERE id = ?').get(u.id).n, 0);
 });
+
+test('the Froglet login: sign in, make an account, a forgotten password, in the one box', async () => {
+  const w = await world();
+  const g = await w.A.ensure();
+  const fields = {};
+  w.ctx.document = { getElementById: (id) => (id in fields ? { value: fields[id] } : null) };
+  // the accounts service's answers (froglet-tools, accounts/src/password.js)
+  const asked = [];
+  const ada = { id: 'u_ada', name: 'Ada', guest: false, links: [], email: 'ada@example.com', password: true };
+  const say = (body, status = 200) => new Response(JSON.stringify(body), { status });
+  let offers = { google: true, discord: true, email: false, cosmicshore: true, password: true };
+  w.ctx.fetch = async (url, init) => {
+    const p = new URL(url).pathname;
+    const b = init.body ? JSON.parse(init.body) : {};
+    asked.push([p, b, init.headers.Authorization || '']);
+    if (p === '/auth/providers') return say(offers);
+    if (p === '/auth/password/signin')
+      return b.password === 'a good long one'
+        ? say({ token: 'T'.repeat(43), user: ada })
+        : say({ error: 'wrong_login', message: "That email or password isn't right." }, 401);
+    if (p === '/auth/password/signup' || p === '/auth/password/forgot') return say({ ticket: 'k', email: b.email });
+    if (p === '/auth/password/finish') return say({ token: null, user: ada });
+    return say({}, 404);
+  };
+  const open = async () => (w.U.askSignIn(''), await new Promise((r) => setTimeout(r, 5)), w.U.modal.html);
+  const press = async (act, arg) => (
+    w.U.extraAct(act, arg),
+    await new Promise((r) => setTimeout(r, 5)),
+    w.U.modal.html
+  );
+
+  let html = await open();
+  assert.match(html, /id="acctMail"[^>]*type="email"/);
+  assert.match(html, /New here\? Continue with Google or Discord/, 'no codes by email yet: no sign-up, no reset');
+  assert.doesNotMatch(html, /Create an account|Forgot your password|We keep no password/);
+  assert.match(html, /<details class="acct-old"[^>]*>.*Cosmic Shore username before/s, 'the old way in steps back');
+
+  Object.assign(fields, { acctMail: 'ada@example.com', acctPw: 'wrong' });
+  html = await press('acctPwGo');
+  assert.match(html, /isn&#39;t right|isn't right/);
+  assert.match(html, /value="ada@example\.com"/, 'the address stays typed');
+  assert.ok(!html.includes('wrong"'), 'the password does not');
+  assert.equal(w.A.user().id, g.id, 'a wrong password signs nobody out');
+  fields.acctPw = 'a good long one';
+  html = await press('acctPwGo');
+  assert.match(asked.at(-1)[2], /^Bearer /, 'the guest goes along, to be folded in');
+  assert.equal(w.A.user().id, 'u_ada');
+  assert.match(w.U.titleAccount(), /Signed in as <b>Ada<\/b>.*with email/);
+
+  // email works: accounts and new passwords by code
+  offers = { ...offers, email: true };
+  await w.A.signOut();
+  w.A.providers = async () => offers;
+  html = await open();
+  assert.match(html, /Create an account/);
+  html = await press('acctPwAsk', 'create');
+  Object.assign(fields, { acctPw: 'a good long one', acctPw2: 'a good long two' });
+  html = await press('acctPwGo');
+  assert.match(html, /passwords don't match/);
+  fields.acctPw2 = 'a good long one';
+  html = await press('acctPwGo');
+  assert.deepEqual(asked.at(-1).slice(0, 2), [
+    '/auth/password/signup',
+    { email: 'ada@example.com', password: 'a good long one' },
+  ]);
+  assert.match(html, /We sent a code to ada@example\.com/);
+  delete fields.acctMail;
+  delete fields.acctPw2;
+  fields.acctPwCode = '123456';
+  await press('acctPwGo');
+  assert.deepEqual(asked.at(-1).slice(0, 2), ['/auth/password/finish', { ticket: 'k', code: '123456' }]);
+
+  await w.A.signOut();
+  await open();
+  await press('acctPwAsk', 'forgot');
+  fields.acctMail = 'ada@example.com';
+  html = await press('acctPwGo');
+  assert.deepEqual(asked.at(-1).slice(0, 2), ['/auth/password/forgot', { email: 'ada@example.com' }]);
+  assert.match(html, /New password, at least 10/);
+  delete fields.acctMail;
+  Object.assign(fields, { acctPw: 'another long one', acctPw2: 'another long one' });
+  await press('acctPwGo');
+  assert.deepEqual(asked.at(-1)[1], { ticket: 'k', code: '123456', password: 'another long one' });
+});

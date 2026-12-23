@@ -297,7 +297,7 @@ async function resolveIdentity(env, hooks, provider, subject, profileName, curre
 }
 
 /* ───────────── sessions ───────────── */
-function tokenOf(request) {
+export function tokenOf(request) {
   const h = request.headers.get('Authorization') || '';
   const m = /^Bearer\s+([A-Za-z0-9_-]{20,100})$/.exec(h.trim());
   if (m) return m[1];

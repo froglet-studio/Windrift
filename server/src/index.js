@@ -1,7 +1,7 @@
 /* ============================================================================
    TUMULT SERVER — THE WORKER (tumult-api). docs/reference/BACKEND.md
    One Cloudflare Worker for everything online:
-     /auth/*            sign-in and accounts (src/auth/, the sign-in module)
+     /auth/*            sign-in and accounts (accounts.js: the one Froglet login, or src/auth/ until it is switched on)
      /api/room/<CODE>   a live game: a WebSocket into that code's Durable Object (room.js)
      /api/lobby         who is online now: a WebSocket into the one Presence object (presence.js)
      /api/doc, /api/docs, /api/profiles   the shared store in D1 (store.js, rules.js)
@@ -10,7 +10,7 @@
    Solo play never calls it. The game's pages live on other origins (tumult.froglet.games, previews),
    so every answer carries CORS headers for the origins in ALLOWED_ORIGIN.
    ========================================================================== */
-import * as auth from './auth/index.js';
+import * as accounts from './accounts.js';
 import { handleStore, mergeUser, deleteUser, sweepStore } from './store.js';
 import { handleCosmicShore } from './cosmicshore.js';
 import { roles } from './rules.js';
@@ -34,7 +34,7 @@ async function route(request, env, ctx) {
   const url = new URL(request.url);
   const path = url.pathname;
   if (path === '/auth' || path.startsWith('/auth/'))
-    return auth.handleAuth(request, env, ctx, { mergeUser, deleteUser });
+    return accounts.handleAuth(request, env, ctx, { mergeUser, deleteUser });
   if (!path.startsWith('/api/')) return json({ error: 'not-found' }, 404);
 
   if (request.method === 'OPTIONS') {
@@ -51,11 +51,12 @@ async function route(request, env, ctx) {
       },
     });
   }
-  if (path === '/api/health') return json({ ok: true, version: VERSION, rooms: !!env.ROOMS, store: !!env.DB });
+  if (path === '/api/health')
+    return json({ ok: true, version: VERSION, rooms: !!env.ROOMS, store: !!env.DB, froglet: accounts.froglet(env) });
   const shore = await handleCosmicShore(request, env);
   if (shore) return shore;
 
-  const user = await auth.authenticate(request, env);
+  const user = await accounts.authenticate(request, env);
   if (path === '/api/me') {
     if (!user) return json({ error: 'unauthenticated' }, 401);
     return json(Object.assign({ userId: user.userId, guest: !!user.guest, name: user.name || '' }, roles(env, user)));
@@ -91,12 +92,13 @@ export default {
     try {
       return withCors(await route(request, env, ctx), request, env);
     } catch (e) {
+      if (e && e.status === 503) return withCors(json({ error: 'unavailable', message: e.message }, 503), request, env);
       console.error(e && e.stack);
       return withCors(json({ error: 'internal' }, 500), request, env);
     }
   },
   async scheduled(event, env, ctx) {
     ctx.waitUntil(sweepStore(env));
-    if (typeof auth.sweepAuth === 'function') ctx.waitUntil(auth.sweepAuth(env));
+    ctx.waitUntil(accounts.sweep(env, { mergeUser }));
   },
 };

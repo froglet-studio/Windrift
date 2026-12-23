@@ -66,11 +66,13 @@
   };
   /**
    * signed_in: how this player is signed in to Tumult's Worker (the console's Sign-ins page). Never the account's id,
-   * name or address: only the provider and the kind of account. `user` is T.Account's { guest, links }; `via` the
+   * name or address: only the provider and the kind of account. `user` is T.Account's { guest, links, password }; `via` the
    * sign-in just used (google | discord | email), when there was one.
    */
   TL.signInFields = function (user, how, via) {
-    const links = (user && Array.isArray(user.links) ? user.links : []).filter((l) => typeof l === 'string');
+    const linked = (user && Array.isArray(user.links) ? user.links : []).filter((l) => typeof l === 'string');
+    // the Froglet login's email and password counts as 'email'
+    const links = [...new Set((user && user.password ? ['email'] : []).concat(linked))];
     const guest = !user || user.guest || !links.length;
     const provider = guest ? 'guest' : via && links.includes(via) ? via : links.length === 1 ? links[0] : 'several';
     return { provider, account_type: guest ? 'guest' : 'account', how };
