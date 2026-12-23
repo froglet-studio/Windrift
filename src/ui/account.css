@@ -334,6 +334,11 @@
     font-size: 30px;
   }
 }
+/* a redraw of the open box (a wrong password, the next step) is not a new box */
+.si-modal-bg:has(.si-still),
+.modal.si-modal:has(.si-still) {
+  animation: none;
+}
 :root[data-motion='off'] .si-modal-bg,
 :root[data-motion='off'] .modal.si-modal,
 :root[data-motion='off'] .si-paint,
@@ -349,6 +354,90 @@
   .si-btn::after {
     animation: none !important;
   }
+}
+
+/* the one Froglet login: email and password (account.js passwordHtml) */
+.si-form {
+  display: grid;
+  gap: 12px;
+}
+.si-in {
+  display: grid;
+  gap: 5px;
+}
+.si-in span {
+  font-family: var(--hd, 'Chakra Petch', sans-serif);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--si-soft);
+}
+.si-main .si-in input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  background: rgba(0, 4, 31, 0.7);
+  border: 1px solid var(--si-line);
+  border-radius: 0;
+  color: var(--si-text);
+  font-size: 16px; /* a phone zooms into anything smaller */
+}
+.si-main .si-in input:focus-visible {
+  outline: none;
+  border-color: var(--si-cyan);
+  box-shadow: 0 0 0 1px var(--si-cyan);
+}
+.modal.si-modal button.si-go {
+  height: 48px;
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  background: var(--si-lime);
+  color: var(--si-ground);
+  font-family: var(--hd, 'Chakra Petch', sans-serif);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.modal.si-modal button.si-go:hover:not(:disabled) {
+  background: #b4ffa1;
+  color: var(--si-ground);
+}
+.modal.si-modal button.si-link {
+  justify-self: start;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--si-cyan);
+  font-size: 14px;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.modal.si-modal button.si-link:hover {
+  color: #fff;
+}
+.si-two {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 18px;
+}
+.si-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--si-soft);
+}
+.acct-old summary {
+  min-height: 32px;
+  line-height: 32px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--si-soft);
 }
 
 /* a Cosmic Shore account's username and password (account.js, 2.147) */

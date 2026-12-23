@@ -63,6 +63,7 @@ src/ui/welcome.js         new players: Play now, the guided first mission, keep 
 src/ui/audio.js           Cosmic Shore's music and effects, and the Audio studio in Settings (docs/reference/AUDIO.md)
 src/ui/telemetry.js       anonymous play data: the events (docs/analytics/EVENT_SCHEMA.json, docs/reference/ANALYTICS.md)
 src/ui/account.js         T.Account: guest-first sign-in on Tumult's Worker (inert without T.Server)
+server/src/accounts.js    whose accounts: the one Froglet login (froglet-accounts), or src/auth/ until it is switched on
 server/src/auth/          the Worker's accounts: guests, Google, Discord, email codes, sessions
 src/web/                  the web version's page, service worker, Cloudflare headers, and its Froglet Analytics sender
 src/web/backend-worker.js the web version's T.Backend provider: Tumult's Worker (docs/reference/BACKEND.md)

@@ -1,5 +1,7 @@
 # The online backend
 
+> Accounts: since 2026-12-23 the Worker can hand sign-in to Froglet's one accounts service (`FROGLET_LOGIN`, `server/src/accounts.js`; [ACCOUNTS.md](ACCOUNTS.md), "The one Froglet login"). Everything that needs an account asks `accounts.js`, never `auth/`.
+
 Status: built (wave 3 of the launch plan, 2026-11-20). Not yet deployed: see "Putting it on Cloudflare".
 
 Tumult's web version plays solo with no server at all. Everything online goes through one Cloudflare Worker, `tumult-api`, in `server/`:

@@ -19,6 +19,15 @@ watch_dir = ["../src/engine", "../src/data"]
 ALLOWED_ORIGIN = "https://tumult.froglet.games,https://www.froglet.games,https://tumult.pages.dev,https://*.tumult.pages.dev,http://localhost:5173,https://froglet-atlas.bitter-dew-611f.workers.dev"
 CANON_LEADS = ""
 CANON_REVIEWERS = ""
+# "on": players sign in with the one Froglet login (src/accounts.js), after the accounts were copied across
+# (docs/reference/ACCOUNTS.md, "Switching over"). Empty: this Worker's own sign-in, as before.
+FROGLET_LOGIN = ""
+
+# The one Froglet login: Froglet's accounts service, on the same Cloudflare account (froglet-tools, accounts/).
+[[services]]
+binding = "ACCOUNTS"
+service = "froglet-accounts"
+entrypoint = "Trusted"
 
 # The shared store and the sign-in tables. `npx wrangler d1 create tumult` prints the id to paste here.
 [[d1_databases]]

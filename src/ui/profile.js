@@ -250,6 +250,7 @@
     const draft = { id: u.id, name: cleanName(P.name) || u.name, avatar: P.avatar };
     const card = { pilots: myPilots() };
     const links = u.links || [];
+    const ways = A() && A().ways ? A().ways(u) : links; // the email and password too
     const changed = cleanName(P.name) !== u.name || P.avatar !== (u.avatar || '');
     const wait = u.renameAt && u.renameAt > Date.now() && cleanName(P.name) !== u.name;
     const waitH = wait ? Math.ceil((u.renameAt - Date.now()) / 3600000) : 0;
@@ -273,7 +274,7 @@
         <span class="pf-eye">Your profile</span>
         <div class="pf-ring">${U.avatarHTML(draft, 'pf-big', card)}</div>
         <h1 class="pf-name" data-pf-name>${esc(draft.name)}</h1>
-        <p class="pf-sub"><i class="pf-dot" aria-hidden="true"></i> Signed in with ${esc(links.map((l) => LABEL[l] || l).join(', ') || 'Windrift')}</p>
+        <p class="pf-sub"><i class="pf-dot" aria-hidden="true"></i> Signed in with ${esc(ways.map((l) => LABEL[l] || l).join(', ') || 'Windrift')}</p>
         ${stats()}
         <div class="pf-lab">How others see you</div>
         <div class="pf-preview">${U.avatarHTML(draft, 'pf-small', card)}<span><b data-pf-name>${esc(draft.name)}</b><span>On Home</span></span><span class="pf-tag">+ Add</span></div>
@@ -293,7 +294,7 @@
         <div class="pf-actions"><button class="pf-btn" data-act="profReset" ${changed && !P.busy ? '' : 'disabled'}>Undo</button><button class="pf-cta" data-act="profSave" ${changed && !P.busy && !wait ? '' : 'disabled'}>${P.busy ? 'Saving…' : 'Save profile'}</button></div>
       </section>
       <section class="pf-links" aria-label="Sign-ins">
-        <span class="pf-h">Sign-ins</span>${links.map((l) => `<span class="pf-tag ok">${esc(LABEL[l] || l)} ✓</span>`).join('')}${add}
+        <span class="pf-h">Sign-ins</span>${ways.map((l) => `<span class="pf-tag ok">${esc(LABEL[l] || l)} ✓</span>`).join('')}${add}
         <span class="pf-end"><button class="pf-btn sm" data-act="acctSignOut">Sign out</button><button class="pf-btn sm danger" data-act="acctOpen">Delete account…</button></span>
       </section>
     </div>`;

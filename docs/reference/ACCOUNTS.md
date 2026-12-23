@@ -2,6 +2,27 @@
 
 Status: built (2026-11-20), wave 3 of the launch plan. Needs the admin setup below before it is live.
 
+## The one Froglet login (2026-12-23)
+
+Shombith, 2026-12-22 and 2026-12-23: one account for every Froglet game, the website, the Hub and the Atlas, signed in to with an **email and password** ("no username"); Google on the same email is the same account. It lives in one service, the Worker `froglet-accounts` (froglet-tools, `accounts/README.md`), which this game's sign-in module moved into whole, so every route, account id and session is the same there.
+
+- **The switch** is `FROGLET_LOGIN` in `server/wrangler.toml`. Empty (as shipped): this Worker signs people in itself, as the rest of this page describes. `on`: `server/src/accounts.js` passes `/auth/*` to the service over the binding `ACCOUNTS` and asks it who holds a session, whose name is whose, and which account a Cosmic Shore player has. `/api/health` says which (`froglet`).
+- **Google and Discord** send players back to this Worker's address, so its own clients (`GOOGLE_CLIENT_ID` and the rest, below) go along with each request. Nothing is set up twice, and no other secret leaves this Worker.
+- **What a player owns stays here** (pilots, saves, notes: `store.js`), under the same ids. When a guest signs in to an account, the service names the pair in `Froglet-Merged` and this Worker moves the guest's things (`mergeUser`); the daily sweep catches up any it missed. Deleting an account deletes them.
+- **If the service does not answer**, the Worker says 503 and the game keeps the player signed in. Solo play never asks.
+- **The account box** (`src/ui/account.js`): email and password first, then Google and Discord; a Cosmic Shore username folds away under "Signed in with a Cosmic Shore username before?". Making an account and a forgotten password need a code by email, so they show once the service can send email; until then a new player continues with Google or Discord. The box follows what the server offers (`/auth/providers` `password`), so the same page works on both sides of the switch.
+- **Tests**: `server/test/froglet.test.mjs` (this side), `test/account.test.js` (the box), and in froglet-tools `accounts/test/oidc.test.mjs` (the service, called as this Worker calls it).
+
+### Switching over
+
+Nobody is signed out and nothing is lost, in this order:
+
+1. froglet-tools, Actions > **Froglet accounts** > Run workflow on `main` with **Also copy Windrift's accounts over** ticked. It adds every account, guest, sign-in and session with its id.
+2. Set `FROGLET_LOGIN = "on"`, and release to `main` (`/ship-launch`): the Worker deploys from there only.
+3. When `/api/health` says `"froglet":true`, run the workflow of step 1 once more, for whoever arrived in between. For two hours a session made just before the switch is told "try again in a minute" rather than forgotten.
+
+To go back, empty the switch and release. Accounts made after the switch live only in the service, so go back within minutes or not at all. The old tables stay as they were; drop them in a later migration once the login has settled.
+
 ## What a player sees
 
 - **Solo play needs nothing.** No account, no sign-in, no request to any server. The offline file has no server at all.
@@ -64,4 +85,4 @@ Cosmic Shore's own server (a UGS Cloud Code module) then asks `GET /api/cosmicsh
 
 ## Privacy
 
-What the database holds for a player: an account id, the name they chose, the avatar they chose, the address of the Google or Discord picture (shown to others only if they pick it), whether it is a guest, when it was made and last used, which sign-ins it has (Google's or Discord's account number; for email, an HMAC of the address), and hashed sessions. Deleting the account from the account box removes all of it and, through the backend's `deleteUser`, everything it owns. froglet.games' privacy page and delete-my-data page should name Tumult accounts once this is live.
+With the Froglet login on, the service holds the account: the same as below, plus the email address (from Google or typed) and, for a password, only a salted hash. This Worker keeps only what the player owns, under their account id. Before it, what the database holds for a player: an account id, the name they chose, the avatar they chose, the address of the Google or Discord picture (shown to others only if they pick it), whether it is a guest, when it was made and last used, which sign-ins it has (Google's or Discord's account number; for email, an HMAC of the address), and hashed sessions. Deleting the account from the account box removes all of it and, through the backend's `deleteUser`, everything it owns. froglet.games' privacy page and delete-my-data page should name Tumult accounts once this is live.

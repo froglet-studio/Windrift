@@ -11,6 +11,7 @@
    The storage itself is an interface ({ get, put, del, list, byOwner }), D1 in the Worker and a Map in
    the tests, so every rule is tested without Cloudflare.
    ========================================================================== */
+import { profiles } from './accounts.js';
 import { ruleFor, refuse, Refusal } from './rules.js';
 import { T } from './engine.gen.js';
 
@@ -153,26 +154,9 @@ export async function sweepStore(env) {
     .run();
 }
 
-/** The hooks the sign-in module calls (handleAuth's fourth argument). */
+/** The hooks accounts.js calls when a guest becomes someone's account, or an account goes. */
 export const mergeUser = (env, fromId, intoId) => mergeDocs(d1Docs(env.DB), fromId, intoId);
 export const deleteUser = (env, userId) => deleteOwned(d1Docs(env.DB), userId);
-
-/** Players' display names, from the sign-in module's users table; none when it is not there yet. */
-export async function profiles(env, ids) {
-  ids = [...new Set(ids)].filter((i) => /^[A-Za-z0-9_-]{1,64}$/.test(i)).slice(0, 100);
-  const out = {};
-  if (!ids.length || !env.DB) return out;
-  try {
-    const q = `SELECT id, name, avatar FROM users WHERE id IN (${ids.map(() => '?').join(',')})`;
-    const { results } = await env.DB.prepare(q)
-      .bind(...ids)
-      .all();
-    for (const r of results) out[r.id] = { name: String(r.name || ''), avatar: String(r.avatar || '') };
-  } catch {
-    /* no users table yet: names stay blank, as on a page that cannot see profiles */
-  }
-  return out;
-}
 
 /* ───────────── HTTP ───────────── */
 const json = (body, status = 200) =>

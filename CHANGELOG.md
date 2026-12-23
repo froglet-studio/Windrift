@@ -5,6 +5,8 @@
 Garrett, 2026-12-12: the turn-based game is now **Windrift**. Tumult stays the name of the world it is set on (and of this repository, its code and its storage keys).
 
 - The title, the logos on Home, the app bar, the draft and the mission screens, the page title, the boot screen and the playtest report say Windrift. Lines about the world ("across Tumult by land, sea and air", "Atlas of Tumult") are unchanged.
+- **Ready for the one Froglet login** (Shombith, 2026-12-23): an email and a password that work in every Froglet game, beside Google and Discord. It is switched off until the accounts are moved (`docs/reference/ACCOUNTS.md`, "Switching over"); then the account box asks for email and password first. Every account, guest and save keeps its place.
+- **Fixed:** a wrong Cosmic Shore password no longer makes the game forget a guest, and the account box no longer blinks on every step.
 - No rule, card, balance or save change. Built files keep their names (`dist/TUMULT.html`), and the web version keeps its address (`/tumult/play/`).
 - The repository is now `froglet-studio/Windrift` (it was `froglet-studio/TumultTTG`; GitHub forwards the old address). `package.json`, CONTRIBUTING and the hosting docs point at the new name; the live page, the previews and the game server keep their addresses.
 

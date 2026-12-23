@@ -14,6 +14,7 @@
    solo or in an online game, and a game's code only when its host opened it to the lobby. A screen
    that closes drops off at once; a list goes out at most twice a second.
    ========================================================================== */
+import { profiles } from './accounts.js';
 
 const MAX_LISTED = 200;
 const json = (body, status = 200) =>
@@ -112,12 +113,12 @@ export class Presence {
   async reread(ws) {
     const me = ws.deserializeAttachment();
     const now = Date.now();
-    if (!me || !this.env || !this.env.DB || now - (me.reread || 0) < 3000) return;
+    if (!me || !this.env || now - (me.reread || 0) < 3000) return;
     me.reread = now;
     ws.serializeAttachment(me);
     let row = null;
     try {
-      row = await this.env.DB.prepare('SELECT name, avatar, guest FROM users WHERE id = ?').bind(me.uid).first();
+      row = (await profiles(this.env, [me.uid]))[me.uid];
     } catch {
       return;
     }

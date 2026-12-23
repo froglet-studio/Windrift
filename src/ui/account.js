@@ -2,8 +2,8 @@
    TUMULT — ACCOUNTS (the web version's sign-in; docs/reference/ACCOUNTS.md).
    Guest first: anyone plays solo with no account and no server. The first time something needs one
    (playing online, sharing a pilot), T.Account.ensure() makes a guest account on Tumult's Worker. The
-   player can link Google, Discord or an email address at any time to keep that account, and so their
-   pilots and saves, on any device. Online play needs a session; hosting needs a linked account, and a
+   player can keep that account, and so their pilots and saves on any device, with the one Froglet login
+   (an email and a password, the same pair in every Froglet game), Google or Discord, at any time. Online play needs a session; hosting needs a linked account, and a
    guest joins through the host's invite link (the Worker enforces both).
 
    Inert without a server: this file is in every build, but it only talks to the address in T.Server.base,
@@ -13,9 +13,13 @@
      available()            is there a server to sign in to
      token() / user()       this device's session token and { id, name, guest, links } (or null)
      ensure()               → user: a guest account on first need
-     providers()            → { google, discord, email }: what the server offers
+     providers()            → { google, discord, email, cosmicshore, password }: what the server offers
      signIn(provider)       go to Google or Discord; comes back to this page signed in (linking the guest)
-     emailStart(email) / emailVerify(email, code)
+     passwordSignIn(email, password)   the Froglet login; a guest here is folded into the account
+     passwordStart('signup' | 'forgot' | 'add', { email, password? })  mails a code → { ticket, email }
+     passwordFinish({ ticket, code, password? })   the code came back → user, signed in
+     ways(user)             how this account signs in: ['email', 'google', …]
+     emailStart(email) / emailVerify(email, code)   the older sign-in by code alone
      rename(name), signOut(), remove()
      update({ name?, avatar? }) your profile (src/ui/profile.js); checkName(name) → { ok, problem }
      pictureUrl(user)       the address of the Google or Discord picture a player shows, or null
@@ -86,7 +90,8 @@
     }
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      if (res.status === 401 && token && token === A.token()) save(null); // the session ended
+      // the session ended (a wrong password is a 401 too, and must not cost a guest their account)
+      if (res.status === 401 && data.error === 'signed_out' && token && token === A.token()) save(null);
       throw oops(res.status, data.error || 'failed', data.message || 'Sign-in failed.');
     }
     return data;
@@ -130,6 +135,22 @@
     told(d.user, howAfter(before, d.user), 'cosmicshore');
     return d.user;
   };
+  /** What /auth/password/* answered: this device is that account now. */
+  const enter = (d, before) => {
+    save({ token: d.token || A.token(), user: d.user });
+    told(d.user, howAfter(before, d.user), 'email');
+    return d.user;
+  };
+  A.passwordSignIn = async function (email, password) {
+    const before = A.user();
+    return enter(await api('POST', '/auth/password/signin', { email, password }), before);
+  };
+  A.passwordStart = (what, fields) => api('POST', '/auth/password/' + what, fields);
+  A.passwordFinish = async function (fields) {
+    const before = A.user();
+    return enter(await api('POST', '/auth/password/finish', fields), before);
+  };
+  A.ways = (u) => [...new Set((u && u.password ? ['email'] : []).concat((u && u.links) || []))];
   A.emailStart = (email) => api('POST', '/auth/email/start', { email });
   A.emailVerify = async function (email, code) {
     const before = A.user();
@@ -195,8 +216,13 @@
   const esc = (s) => (U.esc ? U.esc(s) : String(s));
   const LABEL = { google: 'Google', discord: 'Discord', email: 'email', cosmicshore: 'Cosmic Shore' };
   const ui = { reason: '', email: '', codeSent: false, busy: false, msg: '', confirmDelete: false, offer: {} };
+  // the email and password part: what it is asking for ('' sign in | create | forgot | add), and the code it waits for
+  Object.assign(ui, { ask: '', ticket: '' });
 
-  const linksText = (u) => (u.links || []).map((l) => LABEL[l] || l).join(', ');
+  const linksText = (u) =>
+    A.ways(u)
+      .map((l) => LABEL[l] || l)
+      .join(', ') || 'Windrift';
 
   /** The line on the title screen; nothing when there is no server. */
   U.titleAccount = function () {
@@ -208,22 +234,75 @@
     return `<div class="acct-line small">${who} <button class="sm" data-act="acctOpen">Sign in</button> <span class="mute">to keep your pilots on any device and host games online.</span></div>`;
   };
 
+  /** The one Froglet login: an email and a password. Making one, or a new one, asks for a code by email first. */
+  function passwordHtml(full, o) {
+    const held = ui.busy ? 'disabled' : '';
+    const input = (id, type, auto, label, more = '') =>
+      `<label class="si-in"><span>${label}</span><input id="${id}" type="${type}" autocomplete="${auto}" ${more}></label>`;
+    const mail = input('acctMail', 'email', 'username', 'Email', `maxlength="254" value="${esc(ui.email)}"`);
+    const fresh =
+      input('acctPw', 'password', 'new-password', 'Password, at least 10 characters', 'maxlength="200"') +
+      input('acctPw2', 'password', 'new-password', 'Confirm password', 'maxlength="200"');
+    const go = (label) => `<button class="si-go" data-act="acctPwGo" ${held}>${label}</button>`;
+    const link = (to, label) => `<button class="si-link" data-act="acctPwAsk" data-arg="${to}">${label}</button>`;
+    const form = (inner) => `<div class="si-form">${inner}</div>`;
+    if (ui.ticket)
+      return form(
+        `<p class="si-note">We sent a code to ${esc(ui.email)}. It works for 15 minutes.</p>` +
+          input('acctPwCode', 'text', 'one-time-code', 'Six-digit code', 'inputmode="numeric" maxlength="7"') +
+          (ui.ask === 'forgot' ? fresh.replace('Password, at', 'New password, at') : '') +
+          go(full ? 'Add my email' : ui.ask === 'forgot' ? 'Save and sign in' : 'Make my account') +
+          link(ui.ask || 'create', 'Start again'),
+      );
+    if (full)
+      return !o.email || A.user().password
+        ? ''
+        : ui.ask === 'add'
+          ? form(mail + fresh + go('Email me a code') + link('', 'Not now'))
+          : `<div class="si-form">${link('add', 'Add an email and password, for every Froglet game')}</div>`;
+    if (ui.ask === 'create') return form(mail + fresh + go('Email me a code') + link('', 'I have an account'));
+    if (ui.ask === 'forgot') return form(mail + go('Email me a code') + link('', 'Back to sign in'));
+    const others = ['google', 'discord'].filter((p) => o[p]).map((p) => LABEL[p]);
+    return form(
+      mail +
+        input('acctPw', 'password', 'current-password', 'Password', 'maxlength="200"') +
+        go('Sign in') +
+        (o.email
+          ? `<div class="si-two">${link('create', 'Create an account')}${link('forgot', 'Forgot your password?')}</div>`
+          : others.length
+            ? `<p class="si-note">New here? Continue with ${others.join(' or ')}.</p>`
+            : ''),
+    );
+  }
+
+  /** Is the box up already? Then a redraw is only that: it does not rise in again (account.css .si-still). */
+  const isOpen = () => !!(U.modal && /class="si[ "]/.test(U.modal.html));
+
   function modalHtml() {
     const u = A.user();
     const full = u && !u.guest;
     const o = ui.offer;
-    const email = o.email
-      ? ui.codeSent
-        ? `<div class="acct-row"><span class="small">We sent a code to ${esc(ui.email)}.</span><input id="acctCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 digits" style="width:7em"><button class="primary" data-act="acctEmailVerify" ${ui.busy ? 'disabled' : ''}>${full ? 'Add email' : 'Sign in'}</button><button class="ghost sm" data-act="acctEmailBack">Another address</button></div>`
-        : `<div class="acct-row"><input id="acctEmail" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(ui.email)}"><button data-act="acctEmailStart" ${ui.busy ? 'disabled' : ''}>Email me a code</button></div>`
-      : '';
+    const pass = o.password ? passwordHtml(full, o) : '';
+    const email = o.password
+      ? ''
+      : o.email
+        ? ui.codeSent
+          ? `<div class="acct-row"><span class="small">We sent a code to ${esc(ui.email)}.</span><input id="acctCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 digits" style="width:7em"><button class="primary" data-act="acctEmailVerify" ${ui.busy ? 'disabled' : ''}>${full ? 'Add email' : 'Sign in'}</button><button class="ghost sm" data-act="acctEmailBack">Another address</button></div>`
+          : `<div class="acct-row"><input id="acctEmail" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(ui.email)}"><button data-act="acctEmailStart" ${ui.busy ? 'disabled' : ''}>Email me a code</button></div>`
+        : '';
     // Cosmic Shore's username and password first: pilots made here then fly in that player's Cosmic Shore crew
     const shore =
       o.cosmicshore && !(u && (u.links || []).includes('cosmicshore'))
         ? `<div class="acct-shore"><span class="dim small">${full ? 'Add your Cosmic Shore account' : 'Have Cosmic Shore? Use the same account'}, and the pilots you make here join your crew there.</span><div class="acct-row"><input id="acctCsUser" autocomplete="username" maxlength="20" placeholder="Cosmic Shore username" value="${esc(ui.csUser || '')}"><input id="acctCsPass" type="password" autocomplete="current-password" maxlength="30" placeholder="Password"><button class="primary" data-act="acctCosmicShore" ${ui.busy ? 'disabled' : ''}>${full ? 'Add' : 'Sign in'}</button></div></div>`
         : '';
+    // with the Froglet login, a Cosmic Shore username is the old way in: it steps back, still there for who has it
+    const old =
+      shore && pass && !full
+        ? `<details class="acct-old" ${ui.csUser ? 'open' : ''}><summary>Signed in with a Cosmic Shore username before?</summary>${shore.replace('Have Cosmic Shore? Use the same account', 'Use it here')}</details>`
+        : '';
+    const said = ui.msg ? `<p class="acct-msg small" role="status">${esc(ui.msg)}</p>` : '';
     const none =
-      !o.google && !o.discord && !o.email && !o.cosmicshore
+      !o.google && !o.discord && !o.email && !o.cosmicshore && !o.password
         ? '<p class="mute small">Sign-in isn\'t set up on this server yet.</p>'
         : '';
     const name = u
@@ -261,20 +340,28 @@
         : '';
     const fine = full
       ? ''
-      : '<p class="si-fine">Solo play never needs an account. We keep no password, and no email address in the clear.</p>';
-    return `<div class="si">${left}<div class="si-main"><button class="si-x" data-act="closeModal" aria-label="Close">✕</button>${head}
-      ${shore}<div class="si-btns">${row('google')}${row('discord')}</div>${email}${none}
-      ${ui.msg ? `<p class="acct-msg small">${esc(ui.msg)}</p>` : ''}${name}${end}${fine}</div></div>`;
+      : o.password
+        ? '<p class="si-fine">Solo play never needs an account. One Froglet login works in every Froglet game. Your password is never kept, only a scrambled form that cannot be read back.</p>'
+        : '<p class="si-fine">Solo play never needs an account. We keep no password, and no email address in the clear.</p>';
+    return `<div class="si${isOpen() ? ' si-still' : ''}">${left}<div class="si-main"><button class="si-x" data-act="closeModal" aria-label="Close">✕</button>${head}
+      ${pass ? pass + said : ''}${old ? '' : shore}<div class="si-btns">${row('google')}${row('discord')}</div>${old}${email}${none}
+      ${pass ? '' : said}${name}${end}${fine}</div></div>`;
   }
   const show = () => U.openModal(modalHtml(), null, { cls: 'si-modal' });
+  /** A redraw drops the cursor: put it in the first empty field of the email and password part. */
+  const typeOn = () => {
+    const all = document.querySelectorAll ? [...document.querySelectorAll('.si-form input')] : [];
+    const next = all.find((i) => !i.value);
+    if (next) next.focus();
+  };
 
   /** Open the account box, saying why sign-in is needed (the online screens use it on a 403). */
   U.askSignIn = function (reason) {
-    Object.assign(ui, { reason: reason || '', msg: '', confirmDelete: false });
+    Object.assign(ui, { reason: reason || '', msg: '', confirmDelete: false, ask: '', ticket: '' });
     show();
     A.providers().then((o) => {
       ui.offer = o || {};
-      if (U.modal && U.modal.html.includes('class="si"')) show();
+      if (isOpen()) show();
     });
   };
 
@@ -298,6 +385,46 @@
     else U.render();
   }
 
+  /** The email and password part's one button: sign in, ask for a code, or finish with it. */
+  function passwordGo() {
+    const raw = (id) => (document.getElementById(id) || {}).value || ''; // a password keeps its spaces
+    const password = raw('acctPw');
+    const twice = document.getElementById('acctPw2') && raw('acctPw2') !== password;
+    const code = val('acctPwCode');
+    if (document.getElementById('acctMail')) ui.email = val('acctMail');
+    step(async () => {
+      if (twice) throw new Error("The two passwords don't match.");
+      if (!ui.ticket && !ui.ask) {
+        const u = await A.passwordSignIn(ui.email, password);
+        ui.msg = `Signed in as ${u.name}.`;
+        return;
+      }
+      if (!ui.ticket) {
+        const what = { create: 'signup', forgot: 'forgot', add: 'add' }[ui.ask];
+        const d = await A.passwordStart(
+          what,
+          Object.assign({ email: ui.email }, what === 'forgot' ? {} : { password }),
+        );
+        Object.assign(ui, { ticket: d.ticket, email: d.email || ui.email });
+        return;
+      }
+      const u = await A.passwordFinish(
+        Object.assign({ ticket: ui.ticket, code }, ui.ask === 'forgot' ? { password } : {}),
+      );
+      const added = ui.ask === 'add';
+      Object.assign(ui, { ask: '', ticket: '' });
+      ui.msg = added ? 'Added. Sign in with it in any Froglet game.' : `Signed in as ${u.name}.`;
+    }).then(typeOn);
+  }
+  // Enter in the email and password part presses its button
+  if (typeof document !== 'undefined' && document.addEventListener)
+    document.addEventListener('keydown', (e) => {
+      const form = e.key === 'Enter' && e.target && e.target.closest && e.target.closest('.si-form');
+      if (!form || e.target.tagName !== 'INPUT' || ui.busy) return;
+      e.preventDefault();
+      passwordGo();
+    });
+
   const prevExtra = U.extraAct;
   U.extraAct = function (act, arg, el, e) {
     switch (act) {
@@ -306,6 +433,15 @@
         return true;
       case 'acctProvider':
         step(() => A.signIn(arg));
+        return true;
+      case 'acctPwGo':
+        passwordGo();
+        return true;
+      case 'acctPwAsk':
+        if (document.getElementById('acctMail')) ui.email = val('acctMail');
+        Object.assign(ui, { ask: arg || '', ticket: '', msg: '' });
+        show();
+        typeOn();
         return true;
       case 'acctCosmicShore': {
         ui.csUser = val('acctCsUser');
